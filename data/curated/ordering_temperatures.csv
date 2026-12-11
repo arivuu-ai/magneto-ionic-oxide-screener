@@ -1,0 +1,16 @@
+formula,spacegroup,ordering,temperature_K,kind,citation,verified
+Fe3O4,Fd-3m,ferrimagnetic,858,Tc,"Thesis (hdl.handle.net/1721.1/44280), ch. 1 and sec. 4.3.5 (858-860 K)",yes
+CrO2,P4_2/mnm,ferromagnetic,392,Tc,"Thesis (hdl.handle.net/1721.1/44280), ch. 1 (392-395 K)",yes
+NiO,Fm-3m,antiferromagnetic,523,TN,"Coey, Magnetism and Magnetic Materials (Cambridge, 2010); value entered from memory",no
+CoO,Fm-3m,antiferromagnetic,291,TN,"Coey, Magnetism and Magnetic Materials (Cambridge, 2010); value entered from memory",no
+Fe2O3,R-3c,canted antiferromagnetic,955,TN,"Coey, Magnetism and Magnetic Materials (Cambridge, 2010); value entered from memory",no
+CoFe2O4,Fd-3m,ferrimagnetic,793,Tc,"Coey, Magnetism and Magnetic Materials (Cambridge, 2010), spinel ferrite table; value entered from memory",no
+MgFe2O4,Fd-3m,ferrimagnetic,713,Tc,"Coey, Magnetism and Magnetic Materials (Cambridge, 2010), spinel ferrite table; value entered from memory",no
+CuFe2O4,Fd-3m,ferrimagnetic,728,Tc,"Coey, Magnetism and Magnetic Materials (Cambridge, 2010), spinel ferrite table; value entered from memory",no
+NiFe2O4,Fd-3m,ferrimagnetic,858,Tc,"Coey, Magnetism and Magnetic Materials (Cambridge, 2010), spinel ferrite table; value entered from memory",no
+MnFe2O4,Fd-3m,ferrimagnetic,573,Tc,"Coey, Magnetism and Magnetic Materials (Cambridge, 2010), spinel ferrite table; value entered from memory",no
+ZnFe2O4,Fd-3m,antiferromagnetic,10,TN,"Coey, Magnetism and Magnetic Materials (Cambridge, 2010); value entered from memory",no
+Cr2O3,R-3c,antiferromagnetic,307,TN,"Coey, Magnetism and Magnetic Materials (Cambridge, 2010); value entered from memory",no
+MnO,Fm-3m,antiferromagnetic,118,TN,"Coey, Magnetism and Magnetic Materials (Cambridge, 2010); value entered from memory",no
+Mn3O4,I4_1/amd,ferrimagnetic,42,Tc,"Coey, Magnetism and Magnetic Materials (Cambridge, 2010); value entered from memory",no
+Co3O4,Fd-3m,antiferromagnetic,40,TN,"Coey, Magnetism and Magnetic Materials (Cambridge, 2010); value entered from memory",no

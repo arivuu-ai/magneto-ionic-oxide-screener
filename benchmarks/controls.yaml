@@ -1,0 +1,44 @@
+# Negative controls: oxides known to react with Li by conversion or by a
+# change of framework rather than reversible insertion. Built from
+# experimental crystallography, like the calibration hosts.
+# supercell: multiples of the conventional cell; record_at: n_li -> x per formula unit.
+NiO:
+  spacegroup: Fm-3m
+  lattice: { a: 4.177 }
+  wyckoff:
+    - { species: Ni, coords: [0.0, 0.0, 0.0] }
+    - { species: O, coords: [0.5, 0.5, 0.5] }
+  atoms_per_formula_unit: 2
+  supercell: [2, 2, 1]
+  record_at: { 4: 0.25, 8: 0.5, 16: 1.0 }
+CoO:
+  spacegroup: Fm-3m
+  lattice: { a: 4.261 }
+  wyckoff:
+    - { species: Co, coords: [0.0, 0.0, 0.0] }
+    - { species: O, coords: [0.5, 0.5, 0.5] }
+  atoms_per_formula_unit: 2
+  supercell: [2, 2, 1]
+  record_at: { 4: 0.25, 8: 0.5, 16: 1.0 }
+Fe2O3:
+  spacegroup: R-3c
+  lattice: { a: 5.036, c: 13.749 }
+  wyckoff:
+    - { species: Fe, coords: [0.0, 0.0, 0.3553] }
+    - { species: O, coords: [0.3059, 0.0, 0.25] }
+  atoms_per_formula_unit: 5
+  supercell: [1, 1, 1]
+  record_at: { 3: 0.5, 6: 1.0 }
+  # Lithiated bulk alpha-Fe2O3 changes its oxygen stacking from hexagonal to
+  # cubic close-packed, giving a cation-disordered rock-salt LixFe2O3
+  # (Larcher et al., J. Electrochem. Soc. 150, A133 (2003)). A local relaxation
+  # cannot reshuffle the anion layers, so the rock-salt arrangement is built
+  # explicitly and compared in energy at each recorded x.
+  transformed_arrangement:
+    type: rocksalt
+    a: 4.2                    # A, starting value only; the cell is relaxed
+    supercell: [3, 3, 2]      # of the primitive fcc cell: 18 anion and 18 cation sites
+    metal: Fe
+    metal_per_formula_unit: 2
+    orderings_sampled: 12
+    orderings_relaxed: 3

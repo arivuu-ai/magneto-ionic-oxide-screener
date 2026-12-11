@@ -1,0 +1,41 @@
+# Calibration hosts. Structures are built from experimental crystallography
+# (space group + Wyckoff positions). mp_id_candidate values are NOT verified:
+# no MP_API_KEY was available when this was written.
+Fe3O4:
+  spacegroup: "Fd-3m:2"   # origin choice 2 (inversion centre at origin)
+  spacegroup_number: 227
+  mp_id_candidate: mp-19306
+  experiment: { a: 8.396 }
+  wyckoff:
+    - { species: Fe, site: 8a, coords: [0.125, 0.125, 0.125] }
+    - { species: Fe, site: 16d, coords: [0.5, 0.5, 0.5] }
+    - { species: O, site: 32e, coords: [0.2549, 0.2549, 0.2549] }
+CrO2:
+  spacegroup: P4_2/mnm
+  spacegroup_number: 136
+  mp_id_candidate: mp-19177
+  experiment: { a: 4.421, c: 2.916 }
+  wyckoff:
+    - { species: Cr, site: 2a, coords: [0.0, 0.0, 0.0] }
+    - { species: O, site: 4f, coords: [0.3026, 0.3026, 0.0] }
+  # Specificity check for the transformed-arrangement rule: the thesis saw no
+  # rock-salt or layered LiCrO2 phase in LixCrO2 up to x = 0.5 (section 5.3.1).
+  atoms_per_formula_unit: 3
+  transformed_arrangement:      # same random-ordering rock-salt check as alpha-Fe2O3
+    type: rocksalt
+    a: 4.1                      # A, starting value only
+    supercell: [2, 4, 5]        # of the primitive fcc cell: 40 anion sites = 20 formula units
+    metal: Cr
+    metal_per_formula_unit: 1
+    orderings_sampled: 12
+    orderings_relaxed: 3
+  layered_arrangement:          # ordered cubic-close-packed alternative: O3 LixCrO2
+    spacegroup: R-3m
+    lattice: { a: 2.899, c: 14.41 }   # LiCrO2, starting values only
+    wyckoff:
+      - { species: Li, coords: [0.0, 0.0, 0.0] }
+      - { species: Cr, coords: [0.0, 0.0, 0.5] }
+      - { species: O, coords: [0.0, 0.0, 0.2395] }
+    supercell: [2, 5, 1]        # of the primitive cell: 10 formula units
+    orderings_sampled: 12
+    orderings_relaxed: 3

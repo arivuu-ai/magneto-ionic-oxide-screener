@@ -1,0 +1,69 @@
+# Collinear magnetic models of the calibration hosts, used for the dM proxy.
+# d = number of d electrons (high spin assumed); sign = sublattice direction;
+# per_fu = ions per formula unit. Spin-only moment = d (d <= 5) or 10 - d.
+# reduction.coupling: direction of the reduced ion relative to the sublattice
+# it sits on ("parallel" or "antiparallel"); never assumed without a source.
+Fe3O4:
+  sublattices:
+    - { name: "A Fe3+ (8a)",  d: 5, sign: -1, per_fu: 1 }
+    - { name: "B Fe3+ (16d)", d: 5, sign: 1,  per_fu: 1 }
+    - { name: "B Fe2+ (16d)", d: 6, sign: 1,  per_fu: 1 }
+  reduction:
+    sublattice: "B Fe3+ (16d)"
+    coupling: parallel
+    source: "thesis sec. 4.4: octahedral Fe3+ reduced, Fe stays put, 4 - x muB per formula unit"
+  transformed_phase:
+    room_temperature_moment: 0
+    source: "thesis sec. 4.1: lithiated rock-salt phase orders near 150 K"
+CrO2:
+  sublattices:
+    - { name: "Cr4+", d: 2, sign: 1, per_fu: 1 }
+  reduction:
+    sublattice: "Cr4+"
+    coupling: antiparallel
+    source: "thesis sec. 5.3.4: Cr3+ couples antiparallel to the Cr4+ lattice, -5 muB per Li"
+  transformed_phase:
+    room_temperature_moment:          # not known; left empty
+    source: ""
+# ---- Screening candidates. Sublattices are the textbook Neel model of the inverse spinel;
+# the reduction rule is NOT measured for these hosts: it is carried over from Fe3O4
+# (octahedral Fe3+ reduced, spin direction kept) and marked `assumed`, which raises
+# the `coupling_assumed` flag on every row that uses it.
+CoFe2O4:
+  sublattices:
+    - { name: "A Fe3+ (8a)",  d: 5, sign: -1, per_fu: 1 }
+    - { name: "B Fe3+ (16d)", d: 5, sign: 1,  per_fu: 1 }
+    - { name: "B Co2+ (16d)", d: 7, sign: 1,  per_fu: 1 }
+  reduction:
+    sublattice: "B Fe3+ (16d)"
+    coupling: parallel
+    assumed: true
+    source: "by analogy with Fe3O4 (thesis sec. 4.4); not measured for this host"
+  transformed_phase:
+    room_temperature_moment:
+    source: ""
+MgFe2O4:      # ideal inverse arrangement (net 0); real samples are partly normal, about 1 muB
+  sublattices:
+    - { name: "A Fe3+ (8a)",  d: 5, sign: -1, per_fu: 1 }
+    - { name: "B Fe3+ (16d)", d: 5, sign: 1,  per_fu: 1 }
+  reduction:
+    sublattice: "B Fe3+ (16d)"
+    coupling: parallel
+    assumed: true
+    source: "by analogy with Fe3O4 (thesis sec. 4.4); not measured for this host"
+  transformed_phase:
+    room_temperature_moment:
+    source: ""
+CuFe2O4:
+  sublattices:
+    - { name: "A Fe3+ (8a)",  d: 5, sign: -1, per_fu: 1 }
+    - { name: "B Fe3+ (16d)", d: 5, sign: 1,  per_fu: 1 }
+    - { name: "B Cu2+ (16d)", d: 9, sign: 1,  per_fu: 1 }
+  reduction:
+    sublattice: "B Fe3+ (16d)"
+    coupling: parallel
+    assumed: true
+    source: "by analogy with Fe3O4 (thesis sec. 4.4); not measured for this host"
+  transformed_phase:
+    room_temperature_moment:
+    source: ""

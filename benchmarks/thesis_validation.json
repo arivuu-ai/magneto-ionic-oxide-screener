@@ -1,0 +1,3854 @@
+{
+  "generated_utc": "2026-12-06T10:19:48+00:00",
+  "device": "cpu",
+  "working_ion": "Li",
+  "versions": {
+    "mattersim": "1.2.3",
+    "chgnet": "0.4.2",
+    "pymatgen": "2026.10.24",
+    "ase": "3.30.0",
+    "torch": "2.5.1+cu121"
+  },
+  "checkpoints": {
+    "mattersim": "MatterSim-v1.0.0-5M.pth",
+    "chgnet": "chgnet-0.4.2-default"
+  },
+  "thresholds": {
+    "relax": {
+      "fmax": 0.02,
+      "max_steps": 1000
+    },
+    "working_ion": {
+      "symbol": "Li",
+      "ions": {
+        "Li": {
+          "min_o": 1.5,
+          "min_m": 1.7,
+          "bcc_a": 3.44
+        },
+        "Na": {
+          "min_o": 1.9,
+          "min_m": 2.1,
+          "bcc_a": 4.23
+        }
+      }
+    },
+    "lithiate": {
+      "max_sites_relaxed": 4
+    },
+    "calibration": {
+      "experiment_warn_tolerance": 0.03,
+      "mp_dft_tolerance": 0.02
+    },
+    "reference_hosts": {
+      "voltage_tolerance_V": 0.5,
+      "strain_tolerance_points": 3.0
+    },
+    "magnetism": {
+      "dm_tolerance_points": 10.0,
+      "room_temperature_K": 300.0
+    },
+    "kinetics": {
+      "max_barrier_eV": 0.6,
+      "n_images": 5,
+      "fmax": 0.05,
+      "max_steps": 300,
+      "max_image_spacing_A": 0.4,
+      "hops_sampled_distorted_host": 6,
+      "min_image_separation_A": 8.0,
+      "max_hop_A": 4.5,
+      "site_snap_A": 0.8
+    },
+    "strain": {
+      "dv_pass": 8.0,
+      "dv_fail": 15.0
+    },
+    "conversion": {
+      "max_e_above_hull": 0.05
+    },
+    "voltage": {
+      "min_V": 0.0
+    },
+    "topotactic": {
+      "max_host_cation_displacement": 1.0
+    },
+    "stage0": {
+      "required_any": [
+        "Fe",
+        "Cr",
+        "Co",
+        "Mn",
+        "Ni",
+        "V"
+      ],
+      "max_e_above_hull": 0.05,
+      "max_sites": 40,
+      "max_elements": 3,
+      "excluded_elements": [
+        "H",
+        "Tc",
+        "Pm",
+        "Po",
+        "At",
+        "Rn",
+        "Fr",
+        "Ra",
+        "Ac",
+        "Th",
+        "Pa",
+        "U",
+        "Np",
+        "Pu",
+        "Am",
+        "Cm"
+      ],
+      "min_oxidation_state": {
+        "Fe": 2,
+        "Co": 2,
+        "Ni": 2,
+        "Mn": 2,
+        "Cr": 3,
+        "V": 3
+      }
+    },
+    "screen": {
+      "x_per_redox_tm": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "min_cell_edge_A": 5.0,
+      "max_cell_atoms": 64,
+      "always_include": [
+        "Fe3O4",
+        "CrO2",
+        "CuFe2O4",
+        "MgFe2O4",
+        "CoFe2O4"
+      ],
+      "always_include_chemsys": [
+        "Cr-O-Ti"
+      ],
+      "rocksalt": {
+        "orderings_sampled": 12,
+        "orderings_relaxed": 3
+      },
+      "model_agreement": {
+        "dv_points": 3.0,
+        "voltage_V": 0.3
+      }
+    }
+  },
+  "structure_source": "built from experimental space group + Wyckoff positions (benchmarks/targets.yaml)",
+  "materials_project": {
+    "api_key_present": true,
+    "hosts": {
+      "Fe3O4": {
+        "mp_id": "mp-19306",
+        "db_version": "2026.09.28",
+        "formula": "Fe3O4",
+        "spacegroup_number": 227,
+        "verified": true,
+        "ordering_mp_default": "FM",
+        "total_magnetization_muB_per_cell": 28.0000002,
+        "n_sites": 14,
+        "energy_above_hull_eV_per_atom": 0.013059251428572338,
+        "summary_structure": {
+          "run_type": "r2SCAN",
+          "task_id": "aaagblwt",
+          "lattice_A": {
+            "a": 8.443969592298945
+          }
+        },
+        "reference": {
+          "run_type": "GGA+U",
+          "task_id": "aaaabcoo",
+          "rule": "lowest-energy GGA(+U) relaxation in target space group"
+        },
+        "lattice_A": {
+          "a": 8.566280843800687
+        }
+      },
+      "CrO2": {
+        "mp_id": "mp-19177",
+        "db_version": "2026.09.28",
+        "formula": "CrO2",
+        "spacegroup_number": 136,
+        "verified": true,
+        "ordering_mp_default": "Unknown",
+        "total_magnetization_muB_per_cell": 4.0000004,
+        "n_sites": 6,
+        "energy_above_hull_eV_per_atom": 0.0,
+        "summary_structure": {
+          "run_type": "r2SCAN",
+          "task_id": "aaaemprh",
+          "lattice_A": {
+            "a": 4.409191770168261,
+            "c": 2.91388854
+          }
+        },
+        "reference": {
+          "run_type": "GGA+U",
+          "task_id": "aaacussf",
+          "rule": "lowest-energy GGA(+U) relaxation in target space group"
+        },
+        "lattice_A": {
+          "a": 4.490943244412076,
+          "c": 2.987318450251316
+        }
+      }
+    },
+    "dft_data": "fetched"
+  },
+  "thesis_targets": {
+    "common": {
+      "electrolyte": "1 M LiPF6 in EC:DMC, Li metal counter electrode",
+      "magnetometry": "VSM at room temperature, +/-10 kOe"
+    },
+    "Fe3O4": {
+      "thin_film_PLD": {
+        "sample": "100-200 nm dense polycrystalline film on Cu, (111) texture; composition between Fe2O3 and Fe3O4 (Fe2O3-delta), not stoichiometric Fe3O4",
+        "rate": "C/50 to C/200",
+        "voltage_cutoff_V": [
+          0.8,
+          1.2
+        ],
+        "delta_M_percent": -30,
+        "delta_M_is_upper_bound": true,
+        "li_per_formula_unit": "no_target",
+        "delithiation_tested": false,
+        "reversible_cycles": "no_target",
+        "interpretation": "lithiation limited to the surface region by slow kinetics in the dense film"
+      },
+      "nanoparticles": {
+        "sample": "65 nm commercial powder with ~15% hematite impurity, composite cathode",
+        "rate": "C/100",
+        "voltage_cutoff_V": [
+          0.9,
+          1.7
+        ],
+        "li_per_formula_unit_range": [
+          0.01,
+          2.0
+        ],
+        "ms_vs_x": [
+          {
+            "x_max": 1.0,
+            "delta_M_percent": 0,
+            "note": "negligible change in Ms up to x ~ 1"
+          },
+          {
+            "x": 1.99,
+            "delta_M_percent": -70.8,
+            "note": "Ms drops to 29.2% of original"
+          },
+          {
+            "x": 1.992,
+            "delta_M_percent": -53.4,
+            "note": "sample of Fig. 4-8, discharged to 0.9 V"
+          }
+        ],
+        "delta_M_percent_max": -75,
+        "inconsistency_note": "thesis gives -53.4%, -70.8% and 'up to 75%' for samples near x = 2",
+        "curie_temperature": "stays close to bulk magnetite (860 K) after lithiation",
+        "voltage_profile_V": {
+          "sloping": [
+            1.7,
+            3.0
+          ],
+          "flatter": [
+            1.0,
+            1.7
+          ]
+        },
+        "delithiation_tested": false,
+        "reversible_cycles": "no_target",
+        "structure": "(220), (311), (440) spinel peak intensities fall relative to (111), consistent with 8a Fe moving to 16c (rocksalt-like)"
+      },
+      "models_in_thesis": {
+        "no_cation_displacement_muB_per_fu": "4 - x",
+        "with_8a_to_16c_displacement_muB_per_fu": "4 + x",
+        "assumed_onset_of_displacement_x": 0.2,
+        "author_conclusion": "mechanism unclear; hematite impurity and unreacted cores complicate the picture"
+      }
+    },
+    "CrO2": {
+      "needles_550x45nm_room_temperature": {
+        "sample": "550 nm x 45 nm needles (DuPont Magtrieve), composite cathode 80:10:10, Ms 90 emu/g",
+        "rate": "3.2 mA/g = 0.01 Li per formula unit per hour",
+        "voltage_window_V": [
+          0.9,
+          4.5
+        ],
+        "li_per_formula_unit_max": 0.5,
+        "delta_M_percent_at_max": -70,
+        "delta_M_percent_per_0.1_Li": -20,
+        "structure": "rutile retained to x = 0.5; peaks broaden, low-angle shoulders from x = 0.3-0.4; no layered LiCrO2 or rocksalt peaks",
+        "curie_temperature": "falls only ~10 C at x = 0.2",
+        "reversibility": {
+          "cycles_tested": 4,
+          "electrochemical": {
+            "x_0.1": "near-perfect",
+            "x_0.2": "reasonably good",
+            "x_0.3": "poor"
+          },
+          "magnetic": "not fully reversible even at x = 0.1: one full cycle leaves a 15% drop; little recovery at higher x",
+          "reversible_capacity_mAh_per_g": [
+            30,
+            60
+          ]
+        },
+        "voltage_features_V": "starting OCV ~4; plateaus near 3 and 2; regimes 1-2, 2-2.7, 2.7-4.0"
+      },
+      "needles_550x45nm_60C": {
+        "li_per_formula_unit_max": 0.9,
+        "ms_vs_x": [
+          {
+            "x": 0.75,
+            "delta_M_percent_min": -95,
+            "note": "magnetization < 5% of initial"
+          }
+        ],
+        "reversibility": "irreversible beyond x = 0.5; rutile long-range order progressively destroyed"
+      },
+      "needles_400x45nm": {
+        "sample": "400 nm x 45 nm needles (MicroMagnetics), Ms 475 emu/cm3",
+        "voltage_window_V": [
+          0.9,
+          4.5
+        ],
+        "by_rate": [
+          {
+            "rate": "C",
+            "x_after_discharge": 0.15,
+            "x_after_charge": 0.06
+          },
+          {
+            "rate": "C/10",
+            "x_after_discharge": 0.38,
+            "x_after_charge": 0.17
+          },
+          {
+            "rate": "C/100",
+            "x_after_discharge": 0.5,
+            "x_after_charge": 0.16,
+            "delta_M_percent": -70
+          }
+        ],
+        "recovery_on_delithiation": "about 10% of bulk Ms"
+      },
+      "model_in_thesis": {
+        "mechanism": "each Li reduces one Cr4+ (2 muB) to Cr3+ (3 muB), which couples antiparallel to the Cr4+ lattice",
+        "delta_M_muB_per_Li": -5,
+        "delta_M_percent_per_0.1_Li": -25,
+        "valid_for": "low x (x < 0.1-0.2)"
+      }
+    }
+  },
+  "results": {
+    "mattersim": {
+      "li_bcc_reference": {
+        "energy_eV_per_atom": -1.90521,
+        "a_A": 3.44,
+        "converged": true
+      },
+      "phase_diagrams": {
+        "Li-Co-O": {
+          "status": "built",
+          "db_version": "2026.09.28",
+          "phases_used": [
+            "Co (mp-102)",
+            "Li (mp-1018134)",
+            "Co23O32 (mp-705564)",
+            "Co3O4 (mp-1271793)",
+            "CoO (mp-22408)",
+            "CoO2 (mp-1400906)",
+            "Li2O (mp-1960)",
+            "Li2O2 (mp-841)",
+            "LiO8 (mp-1235059)",
+            "Li(CoO2)2 (mp-774082)",
+            "Li2CoO3 (mp-1173879)",
+            "Li6CoO4 (mp-18925)",
+            "LiCoO2 (mp-22526)"
+          ],
+          "phases_not_converged": [],
+          "phases_skipped_too_large": [],
+          "energy_corrections": "MP2020 (oxide/peroxide/superoxide anion and GGA/GGA+U mixing), applied to every entry",
+          "oxygen_reference": "isolated O2 molecule from the same calculator"
+        },
+        "Li-Cr-O": {
+          "status": "built",
+          "db_version": "2026.09.28",
+          "phases_used": [
+            "Cr (mp-90)",
+            "Li (mp-1018134)",
+            "Cr2O3 (mp-19399)",
+            "Cr5O12 (mp-773920)",
+            "CrO2 (mp-19177)",
+            "Li2O (mp-1960)",
+            "Li2O2 (mp-841)",
+            "LiO8 (mp-1235059)",
+            "Li2CrO4 (mp-17159)",
+            "Li3CrO4 (mp-770632)",
+            "LiCr3O8 (mp-674219)",
+            "LiCrO2 (mp-18793)"
+          ],
+          "phases_not_converged": [],
+          "phases_skipped_too_large": [],
+          "energy_corrections": "MP2020 (oxide/peroxide/superoxide anion and GGA/GGA+U mixing), applied to every entry",
+          "oxygen_reference": "isolated O2 molecule from the same calculator"
+        },
+        "Li-Fe-O": {
+          "status": "built",
+          "db_version": "2026.09.28",
+          "phases_used": [
+            "Fe (mp-13)",
+            "Li (mp-1018134)",
+            "Fe2O3 (mp-19770)",
+            "FeO (mp-1274279)",
+            "Li2O (mp-1960)",
+            "Li2O2 (mp-841)",
+            "LiO8 (mp-1235059)",
+            "Li2FeO3 (mp-774155)",
+            "Li5FeO4 (mp-19511)",
+            "LiFeO2 (mp-755709)"
+          ],
+          "phases_not_converged": [],
+          "phases_skipped_too_large": [],
+          "energy_corrections": "MP2020 (oxide/peroxide/superoxide anion and GGA/GGA+U mixing), applied to every entry",
+          "oxygen_reference": "isolated O2 molecule from the same calculator"
+        },
+        "Li-Ni-O": {
+          "status": "built",
+          "db_version": "2026.09.28",
+          "phases_used": [
+            "Li (mp-1018134)",
+            "Ni (mp-23)",
+            "Li2O (mp-1960)",
+            "Li2O2 (mp-841)",
+            "LiO8 (mp-1235059)",
+            "Ni3O4 (mp-656887)",
+            "NiO (mp-19009)",
+            "Li(NiO2)2 (mp-774941)",
+            "Li2NiO3 (mp-556550)",
+            "LiNi3O4 (mp-2760269)",
+            "LiNiO2 (mp-2348641)"
+          ],
+          "phases_not_converged": [],
+          "phases_skipped_too_large": [],
+          "energy_corrections": "MP2020 (oxide/peroxide/superoxide anion and GGA/GGA+U mixing), applied to every entry",
+          "oxygen_reference": "isolated O2 molecule from the same calculator"
+        }
+      },
+      "Fe3O4": {
+        "host_cell": {
+          "n_atoms": 14,
+          "energy_eV": -93.31748,
+          "volume_A3": 157.98238,
+          "abc_A": [
+            6.07379,
+            6.07479,
+            6.10575
+          ],
+          "angles_deg": [
+            59.805,
+            59.813,
+            59.297
+          ],
+          "max_force_eV_per_A": 0.01046,
+          "max_stress_GPa": 0.09903,
+          "steps": 57,
+          "converged": true,
+          "lowest_energy_start": "rattled",
+          "symmetry_breaking_gain_meV_per_atom": 7.87
+        },
+        "lattice_vs_experiment": {
+          "a": {
+            "calc_A": 8.5814,
+            "vs_experiment": {
+              "ref_A": 8.396,
+              "error_percent": 2.208,
+              "warning": false
+            },
+            "vs_mp_dft": {
+              "reference": "GGA+U task aaaabcoo",
+              "ref_A": 8.5663,
+              "error_percent": 0.176,
+              "pass": true
+            }
+          }
+        },
+        "li_sites": {
+          "n_distinct_candidates": 13,
+          "relaxed": [
+            {
+              "start_frac_coords": [
+                0.9285,
+                0.9854,
+                0.5012
+              ],
+              "start_d_li_o_A": 1.954,
+              "start_d_li_m_A": 1.954,
+              "energy_eV": -96.48943,
+              "converged": true
+            },
+            {
+              "start_frac_coords": [
+                0.0587,
+                0.9337,
+                0.0033
+              ],
+              "start_d_li_o_A": 1.942,
+              "start_d_li_m_A": 1.942,
+              "energy_eV": -96.63916,
+              "converged": true
+            },
+            {
+              "start_frac_coords": [
+                0.1105,
+                0.1165,
+                0.652
+              ],
+              "start_d_li_o_A": 1.891,
+              "start_d_li_m_A": 1.891,
+              "energy_eV": -96.23672,
+              "converged": true
+            },
+            {
+              "start_frac_coords": [
+                0.4935,
+                0.9993,
+                0.9302
+              ],
+              "start_d_li_o_A": 1.869,
+              "start_d_li_m_A": 1.869,
+              "energy_eV": -96.63735,
+              "converged": true
+            }
+          ]
+        },
+        "x=0.5_per_formula_unit": {
+          "li_start_frac_coords": [
+            0.0587,
+            0.9337,
+            0.0033
+          ],
+          "lithiated_cell": {
+            "n_atoms": 15,
+            "energy_eV": -96.63916,
+            "volume_A3": 164.32201,
+            "abc_A": [
+              6.32735,
+              6.32716,
+              6.38861
+            ],
+            "angles_deg": [
+              55.95,
+              55.946,
+              56.268
+            ],
+            "max_force_eV_per_A": 0.01309,
+            "max_stress_GPa": 0.11458,
+            "steps": 81,
+            "converged": true
+          },
+          "delta_V_percent": 4.013,
+          "axis_strain_percent": [
+            4.175,
+            4.154,
+            4.633
+          ],
+          "max_abs_axis_strain_percent": 4.633,
+          "insertion_voltage_V": 1.4165,
+          "max_host_cation_displacement_A": 0.3106,
+          "max_host_anion_displacement_A": 0.2317,
+          "chgnet_magmoms": null
+        },
+        "dilute_x=0.0625_per_formula_unit": {
+          "supercell": [
+            2,
+            2,
+            2
+          ],
+          "host_cell": {
+            "n_atoms": 112,
+            "energy_eV": -746.53973,
+            "volume_A3": 1263.85907,
+            "abc_A": [
+              12.14759,
+              12.14959,
+              12.21151
+            ],
+            "angles_deg": [
+              59.805,
+              59.813,
+              59.297
+            ],
+            "max_force_eV_per_A": 0.01049,
+            "max_stress_GPa": 0.09904,
+            "steps": 0,
+            "converged": true,
+            "lowest_energy_start": "symmetric",
+            "symmetry_breaking_gain_meV_per_atom": 0.0
+          },
+          "lithiated_cell": {
+            "n_atoms": 113,
+            "energy_eV": -750.17163,
+            "volume_A3": 1276.05228,
+            "abc_A": [
+              12.22792,
+              12.19248,
+              12.21998
+            ],
+            "angles_deg": [
+              59.615,
+              59.794,
+              59.345
+            ],
+            "max_force_eV_per_A": 0.00651,
+            "max_stress_GPa": 0.20582,
+            "steps": 145,
+            "converged": true
+          },
+          "delta_V_percent": 0.965,
+          "axis_strain_percent": [
+            0.661,
+            0.353,
+            0.069
+          ],
+          "max_abs_axis_strain_percent": 0.661,
+          "insertion_voltage_V": 1.7267,
+          "max_host_cation_displacement_A": 1.3512,
+          "max_host_anion_displacement_A": 0.2669,
+          "chgnet_magmoms": null
+        },
+        "composition_sweep": {
+          "cell": "primitive spinel cell, 2 formula units",
+          "method": "all symmetry-distinct arrangements relaxed; lowest energy kept per class",
+          "host_symmetry_breaking_gain_meV_per_atom": 7.87,
+          "reference_state": {
+            "from": "start with 1 Fe displaced, relaxed back to spinel",
+            "energy_eV": -93.53571,
+            "below_relaxed_host_eV_per_fu": 0.1091
+          },
+          "states": [
+            {
+              "x_per_formula_unit": 0.0,
+              "by_number_of_8a_Fe_moved_at_start": {
+                "0": {
+                  "n_arrangements": 1,
+                  "n_not_converged": 0,
+                  "x_per_formula_unit": 0.0,
+                  "n_li": 0,
+                  "converged": true,
+                  "energy_eV": -93.31747,
+                  "delta_V_percent": -2.036,
+                  "axis_strain_percent": [
+                    -0.633,
+                    -0.651,
+                    -0.033
+                  ],
+                  "max_abs_axis_strain_percent": 0.651,
+                  "max_host_cation_displacement_A": 0.055,
+                  "max_host_anion_displacement_A": 0.1296,
+                  "e_above_hull_eV_per_atom": -0.01,
+                  "decomposes_to": [
+                    "Fe2O3 (mp-19770)",
+                    "FeO (mp-1274279)"
+                  ]
+                },
+                "1": {
+                  "n_arrangements": 2,
+                  "n_not_converged": 0,
+                  "x_per_formula_unit": 0.0,
+                  "n_li": 0,
+                  "converged": true,
+                  "energy_eV": -93.53571,
+                  "delta_V_percent": 0.0,
+                  "axis_strain_percent": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "max_abs_axis_strain_percent": 0.0,
+                  "max_host_cation_displacement_A": 0.0,
+                  "max_host_anion_displacement_A": 0.0,
+                  "e_above_hull_eV_per_atom": -0.0256,
+                  "decomposes_to": [
+                    "Fe2O3 (mp-19770)",
+                    "FeO (mp-1274279)"
+                  ]
+                },
+                "2": {
+                  "n_arrangements": 3,
+                  "n_not_converged": 0,
+                  "x_per_formula_unit": 0.0,
+                  "n_li": 0,
+                  "converged": true,
+                  "energy_eV": -92.22627,
+                  "delta_V_percent": -2.175,
+                  "axis_strain_percent": [
+                    -1.661,
+                    -1.694,
+                    1.055
+                  ],
+                  "max_abs_axis_strain_percent": 1.694,
+                  "max_host_cation_displacement_A": 1.6812,
+                  "max_host_anion_displacement_A": 0.2833,
+                  "e_above_hull_eV_per_atom": 0.0679,
+                  "decomposes_to": [
+                    "Fe2O3 (mp-19770)",
+                    "FeO (mp-1274279)"
+                  ]
+                }
+              },
+              "lowest_energy_start": "1 of 2 tetrahedral Fe moved",
+              "lowest_energy_eV": -93.53571,
+              "delta_V_percent": 0.0,
+              "max_host_cation_displacement_A": 0.0,
+              "spinel_framework_survives_relaxation": true,
+              "framework_status": "retained",
+              "e_above_hull_eV_per_atom": -0.0256,
+              "decomposes_to": [
+                "Fe2O3 (mp-19770)",
+                "FeO (mp-1274279)"
+              ],
+              "flags": []
+            },
+            {
+              "x_per_formula_unit": 0.5,
+              "by_number_of_8a_Fe_moved_at_start": {
+                "0": {
+                  "n_arrangements": 2,
+                  "n_not_converged": 0,
+                  "x_per_formula_unit": 0.5,
+                  "n_li": 1,
+                  "converged": true,
+                  "energy_eV": -96.63808,
+                  "delta_V_percent": 1.978,
+                  "axis_strain_percent": [
+                    -2.344,
+                    4.193,
+                    -2.352
+                  ],
+                  "max_abs_axis_strain_percent": 4.193,
+                  "max_host_cation_displacement_A": 0.3631,
+                  "max_host_anion_displacement_A": 0.1546,
+                  "average_voltage_V": 1.1972,
+                  "e_above_hull_eV_per_atom": 0.0583,
+                  "decomposes_to": [
+                    "Fe2O3 (mp-19770)",
+                    "FeO (mp-1274279)",
+                    "LiFeO2 (mp-755709)"
+                  ]
+                },
+                "1": {
+                  "n_arrangements": 4,
+                  "n_not_converged": 0,
+                  "x_per_formula_unit": 0.5,
+                  "n_li": 1,
+                  "converged": true,
+                  "energy_eV": -96.82761,
+                  "delta_V_percent": 3.852,
+                  "axis_strain_percent": [
+                    -1.503,
+                    1.231,
+                    0.462
+                  ],
+                  "max_abs_axis_strain_percent": 1.503,
+                  "max_host_cation_displacement_A": 1.493,
+                  "max_host_anion_displacement_A": 0.3167,
+                  "average_voltage_V": 1.3867,
+                  "e_above_hull_eV_per_atom": 0.0457,
+                  "decomposes_to": [
+                    "Fe2O3 (mp-19770)",
+                    "FeO (mp-1274279)",
+                    "LiFeO2 (mp-755709)"
+                  ]
+                },
+                "2": {
+                  "n_arrangements": 4,
+                  "n_not_converged": 0,
+                  "x_per_formula_unit": 0.5,
+                  "n_li": 1,
+                  "converged": true,
+                  "energy_eV": -97.16694,
+                  "delta_V_percent": -0.311,
+                  "axis_strain_percent": [
+                    -1.29,
+                    -0.597,
+                    0.292
+                  ],
+                  "max_abs_axis_strain_percent": 1.29,
+                  "max_host_cation_displacement_A": 1.7042,
+                  "max_host_anion_displacement_A": 0.3427,
+                  "average_voltage_V": 1.726,
+                  "e_above_hull_eV_per_atom": 0.023,
+                  "decomposes_to": [
+                    "Fe2O3 (mp-19770)",
+                    "FeO (mp-1274279)",
+                    "LiFeO2 (mp-755709)"
+                  ]
+                }
+              },
+              "lowest_energy_start": "2 of 2 tetrahedral Fe moved",
+              "lowest_energy_eV": -97.16694,
+              "delta_V_percent": -0.311,
+              "max_host_cation_displacement_A": 1.7042,
+              "spinel_framework_survives_relaxation": true,
+              "framework_status": "change_favoured",
+              "energy_gain_over_spinel_eV_per_fu": 0.2644,
+              "average_voltage_V": 1.726,
+              "step_voltage_V": 1.726,
+              "e_above_hull_eV_per_atom": 0.023,
+              "decomposes_to": [
+                "Fe2O3 (mp-19770)",
+                "FeO (mp-1274279)",
+                "LiFeO2 (mp-755709)"
+              ],
+              "flags": [
+                "framework_change_favoured"
+              ],
+              "dM_proxy": {
+                "label": "dM_proxy",
+                "x_per_formula_unit": 0.5,
+                "host_moment_muB_per_fu": 4.0,
+                "counting": {
+                  "moment_muB_per_fu": 3.5,
+                  "dM_muB_per_Li": -1.0,
+                  "dM_percent_of_host_magnitude": -12.5,
+                  "net_moment_reverses": false
+                },
+                "transformed": {
+                  "moment_muB_per_fu": 0.0,
+                  "dM_percent_of_host_magnitude": -100.0
+                },
+                "dM_proxy_percent": [
+                  -12.5,
+                  -100.0
+                ],
+                "rule_applied": "range: counting (framework kept) to framework rule (transformed)",
+                "coupling_source": "thesis sec. 4.4: octahedral Fe3+ reduced, Fe stays put, 4 - x muB per formula unit",
+                "flags": []
+              }
+            },
+            {
+              "x_per_formula_unit": 1.0,
+              "by_number_of_8a_Fe_moved_at_start": {
+                "0": {
+                  "n_arrangements": 3,
+                  "n_not_converged": 0,
+                  "x_per_formula_unit": 1.0,
+                  "n_li": 2,
+                  "converged": true,
+                  "energy_eV": -101.83038,
+                  "delta_V_percent": -0.516,
+                  "axis_strain_percent": [
+                    -1.196,
+                    -1.057,
+                    1.822
+                  ],
+                  "max_abs_axis_strain_percent": 1.822,
+                  "max_host_cation_displacement_A": 1.6839,
+                  "max_host_anion_displacement_A": 0.3401,
+                  "average_voltage_V": 2.2421,
+                  "e_above_hull_eV_per_atom": 0.0011,
+                  "decomposes_to": [
+                    "FeO (mp-1274279)",
+                    "LiFeO2 (mp-755709)"
+                  ]
+                },
+                "1": {
+                  "n_arrangements": 4,
+                  "n_not_converged": 0,
+                  "x_per_formula_unit": 1.0,
+                  "n_li": 2,
+                  "converged": true,
+                  "energy_eV": -101.91925,
+                  "delta_V_percent": 0.373,
+                  "axis_strain_percent": [
+                    -0.263,
+                    -0.299,
+                    1.652
+                  ],
+                  "max_abs_axis_strain_percent": 1.652,
+                  "max_host_cation_displacement_A": 1.7062,
+                  "max_host_anion_displacement_A": 0.2809,
+                  "average_voltage_V": 2.2866,
+                  "e_above_hull_eV_per_atom": -0.0044,
+                  "decomposes_to": [
+                    "FeO (mp-1274279)",
+                    "LiFeO2 (mp-755709)"
+                  ]
+                },
+                "2": {
+                  "n_arrangements": 3,
+                  "n_not_converged": 0,
+                  "x_per_formula_unit": 1.0,
+                  "n_li": 2,
+                  "converged": true,
+                  "energy_eV": -101.91739,
+                  "delta_V_percent": 0.261,
+                  "axis_strain_percent": [
+                    -0.302,
+                    -0.335,
+                    1.248
+                  ],
+                  "max_abs_axis_strain_percent": 1.248,
+                  "max_host_cation_displacement_A": 1.7036,
+                  "max_host_anion_displacement_A": 0.2878,
+                  "average_voltage_V": 2.2856,
+                  "e_above_hull_eV_per_atom": -0.0043,
+                  "decomposes_to": [
+                    "FeO (mp-1274279)",
+                    "LiFeO2 (mp-755709)"
+                  ]
+                }
+              },
+              "lowest_energy_start": "1 of 2 tetrahedral Fe moved",
+              "lowest_energy_eV": -101.91925,
+              "delta_V_percent": 0.373,
+              "max_host_cation_displacement_A": 1.7062,
+              "spinel_framework_survives_relaxation": false,
+              "framework_status": "changed",
+              "average_voltage_V": 2.2866,
+              "step_voltage_V": 2.8471,
+              "e_above_hull_eV_per_atom": -0.0044,
+              "decomposes_to": [
+                "FeO (mp-1274279)",
+                "LiFeO2 (mp-755709)"
+              ],
+              "flags": [
+                "framework_changed"
+              ],
+              "dM_proxy": {
+                "label": "dM_proxy",
+                "x_per_formula_unit": 1.0,
+                "host_moment_muB_per_fu": 4.0,
+                "counting": {
+                  "moment_muB_per_fu": 3.0,
+                  "dM_muB_per_Li": -1.0,
+                  "dM_percent_of_host_magnitude": -25.0,
+                  "net_moment_reverses": false
+                },
+                "transformed": {
+                  "moment_muB_per_fu": 0.0,
+                  "dM_percent_of_host_magnitude": -100.0
+                },
+                "dM_proxy_percent": -100.0,
+                "rule_applied": "framework rule",
+                "coupling_source": "thesis sec. 4.4: octahedral Fe3+ reduced, Fe stays put, 4 - x muB per formula unit",
+                "flags": []
+              }
+            },
+            {
+              "x_per_formula_unit": 2.0,
+              "by_number_of_8a_Fe_moved_at_start": {
+                "0": {
+                  "n_arrangements": 1,
+                  "n_not_converged": 0,
+                  "x_per_formula_unit": 2.0,
+                  "n_li": 4,
+                  "converged": true,
+                  "energy_eV": -107.70133,
+                  "delta_V_percent": 29.585,
+                  "axis_strain_percent": [
+                    16.298,
+                    6.705,
+                    7.195
+                  ],
+                  "max_abs_axis_strain_percent": 16.298,
+                  "max_host_cation_displacement_A": 1.4531,
+                  "max_host_anion_displacement_A": 0.8267,
+                  "average_voltage_V": 1.6362,
+                  "e_above_hull_eV_per_atom": 0.1271,
+                  "decomposes_to": [
+                    "Fe (mp-13)",
+                    "LiFeO2 (mp-755709)"
+                  ]
+                },
+                "1": {
+                  "n_arrangements": 2,
+                  "n_not_converged": 0,
+                  "x_per_formula_unit": 2.0,
+                  "n_li": 4,
+                  "converged": true,
+                  "energy_eV": -106.93159,
+                  "delta_V_percent": 27.405,
+                  "axis_strain_percent": [
+                    9.193,
+                    3.134,
+                    14.55
+                  ],
+                  "max_abs_axis_strain_percent": 14.55,
+                  "max_host_cation_displacement_A": 1.3783,
+                  "max_host_anion_displacement_A": 0.7358,
+                  "average_voltage_V": 1.4438,
+                  "e_above_hull_eV_per_atom": 0.1698,
+                  "decomposes_to": [
+                    "Fe (mp-13)",
+                    "LiFeO2 (mp-755709)"
+                  ]
+                },
+                "2": {
+                  "n_arrangements": 3,
+                  "n_not_converged": 0,
+                  "x_per_formula_unit": 2.0,
+                  "n_li": 4,
+                  "converged": true,
+                  "energy_eV": -107.51614,
+                  "delta_V_percent": 21.709,
+                  "axis_strain_percent": [
+                    15.455,
+                    16.378,
+                    -5.338
+                  ],
+                  "max_abs_axis_strain_percent": 16.378,
+                  "max_host_cation_displacement_A": 2.1812,
+                  "max_host_anion_displacement_A": 0.5575,
+                  "average_voltage_V": 1.5899,
+                  "e_above_hull_eV_per_atom": 0.1374,
+                  "decomposes_to": [
+                    "Fe (mp-13)",
+                    "LiFeO2 (mp-755709)"
+                  ]
+                }
+              },
+              "lowest_energy_start": "0 of 2 tetrahedral Fe moved",
+              "lowest_energy_eV": -107.70133,
+              "delta_V_percent": 29.585,
+              "max_host_cation_displacement_A": 1.4531,
+              "spinel_framework_survives_relaxation": false,
+              "framework_status": "changed",
+              "average_voltage_V": 1.6362,
+              "step_voltage_V": 0.9858,
+              "e_above_hull_eV_per_atom": 0.1271,
+              "decomposes_to": [
+                "Fe (mp-13)",
+                "LiFeO2 (mp-755709)"
+              ],
+              "flags": [
+                "framework_changed",
+                "conversion_likely",
+                "strain_fail"
+              ],
+              "dM_proxy": {
+                "label": "dM_proxy",
+                "x_per_formula_unit": 2.0,
+                "host_moment_muB_per_fu": 4.0,
+                "counting": {
+                  "moment_muB_per_fu": 2.0,
+                  "dM_muB_per_Li": -1.0,
+                  "dM_percent_of_host_magnitude": -50.0,
+                  "net_moment_reverses": false
+                },
+                "transformed": {
+                  "moment_muB_per_fu": 0.0,
+                  "dM_percent_of_host_magnitude": -100.0
+                },
+                "dM_proxy_percent": -100.0,
+                "rule_applied": "framework rule",
+                "coupling_source": "thesis sec. 4.4: octahedral Fe3+ reduced, Fe stays put, 4 - x muB per formula unit",
+                "flags": [
+                  "beyond_counting_model"
+                ]
+              }
+            }
+          ]
+        },
+        "ordering_temperature": {
+          "ordering": "ferrimagnetic",
+          "temperature_K": 858.0,
+          "kind": "Tc",
+          "citation": "Thesis (hdl.handle.net/1721.1/44280), ch. 1 and sec. 4.3.5 (858-860 K)",
+          "citation_verified": true,
+          "ordered_at_room_temperature": true,
+          "flags": []
+        }
+      },
+      "CrO2": {
+        "host_cell": {
+          "n_atoms": 6,
+          "energy_eV": -44.50777,
+          "volume_A3": 60.22763,
+          "abc_A": [
+            4.49233,
+            4.49233,
+            2.98437
+          ],
+          "angles_deg": [
+            90.0,
+            90.0,
+            90.0
+          ],
+          "max_force_eV_per_A": 0.01882,
+          "max_stress_GPa": 0.17883,
+          "steps": 20,
+          "converged": true,
+          "lowest_energy_start": "symmetric",
+          "symmetry_breaking_gain_meV_per_atom": 0.0
+        },
+        "lattice_vs_experiment": {
+          "a": {
+            "calc_A": 4.4923,
+            "vs_experiment": {
+              "ref_A": 4.421,
+              "error_percent": 1.613,
+              "warning": false
+            },
+            "vs_mp_dft": {
+              "reference": "GGA+U task aaacussf",
+              "ref_A": 4.4909,
+              "error_percent": 0.031,
+              "pass": true
+            }
+          },
+          "c": {
+            "calc_A": 2.9844,
+            "vs_experiment": {
+              "ref_A": 2.916,
+              "error_percent": 2.345,
+              "warning": false
+            },
+            "vs_mp_dft": {
+              "reference": "GGA+U task aaacussf",
+              "ref_A": 2.9873,
+              "error_percent": -0.099,
+              "pass": true
+            }
+          }
+        },
+        "li_sites": {
+          "n_distinct_candidates": 3,
+          "relaxed": [
+            {
+              "start_frac_coords": [
+                1.0,
+                0.5,
+                0.75
+              ],
+              "start_d_li_o_A": 1.786,
+              "start_d_li_m_A": 2.367,
+              "energy_eV": -49.09549,
+              "converged": true
+            },
+            {
+              "start_frac_coords": [
+                0.5785,
+                0.8804,
+                0.4841
+              ],
+              "start_d_li_o_A": 1.745,
+              "start_d_li_m_A": 1.745,
+              "energy_eV": -49.175,
+              "converged": true
+            },
+            {
+              "start_frac_coords": [
+                0.3226,
+                0.6774,
+                0.0
+              ],
+              "start_d_li_o_A": 1.689,
+              "start_d_li_m_A": 1.87,
+              "energy_eV": -48.71189,
+              "converged": true
+            }
+          ]
+        },
+        "x=0.5_per_formula_unit": {
+          "li_start_frac_coords": [
+            0.5785,
+            0.8804,
+            0.4841
+          ],
+          "lithiated_cell": {
+            "n_atoms": 7,
+            "energy_eV": -49.175,
+            "volume_A3": 66.18227,
+            "abc_A": [
+              4.7498,
+              4.77613,
+              2.91745
+            ],
+            "angles_deg": [
+              90.002,
+              89.998,
+              89.536
+            ],
+            "max_force_eV_per_A": 0.00267,
+            "max_stress_GPa": 0.22399,
+            "steps": 57,
+            "converged": true
+          },
+          "delta_V_percent": 9.887,
+          "axis_strain_percent": [
+            5.731,
+            6.317,
+            -2.242
+          ],
+          "max_abs_axis_strain_percent": 6.317,
+          "insertion_voltage_V": 2.762,
+          "max_host_cation_displacement_A": 0.0002,
+          "max_host_anion_displacement_A": 0.2352,
+          "chgnet_magmoms": null
+        },
+        "dilute_x=0.01389_per_formula_unit": {
+          "supercell": [
+            3,
+            3,
+            4
+          ],
+          "host_cell": {
+            "n_atoms": 216,
+            "energy_eV": -1602.27563,
+            "volume_A3": 2168.19475,
+            "abc_A": [
+              13.47699,
+              13.47699,
+              11.93748
+            ],
+            "angles_deg": [
+              90.0,
+              90.0,
+              90.0
+            ],
+            "max_force_eV_per_A": 0.01883,
+            "max_stress_GPa": 0.1788,
+            "steps": 0,
+            "converged": true,
+            "lowest_energy_start": "symmetric",
+            "symmetry_breaking_gain_meV_per_atom": 0.01
+          },
+          "lithiated_cell": {
+            "n_atoms": 217,
+            "energy_eV": -1606.8999,
+            "volume_A3": 2170.50257,
+            "abc_A": [
+              13.48891,
+              13.48043,
+              11.93657
+            ],
+            "angles_deg": [
+              90.0,
+              90.0,
+              89.977
+            ],
+            "max_force_eV_per_A": 0.00609,
+            "max_stress_GPa": 0.31382,
+            "steps": 74,
+            "converged": true
+          },
+          "delta_V_percent": 0.106,
+          "axis_strain_percent": [
+            0.088,
+            0.026,
+            -0.008
+          ],
+          "max_abs_axis_strain_percent": 0.088,
+          "insertion_voltage_V": 2.7191,
+          "max_host_cation_displacement_A": 0.1354,
+          "max_host_anion_displacement_A": 0.1765,
+          "chgnet_magmoms": null
+        },
+        "composition_sweep": {
+          "cell": "sqrt5 x sqrt5 x 2 rutile supercell, 20 formula units",
+          "host_e_above_hull_eV_per_atom": -0.0,
+          "method": "greedy Li insertion, best of 2 relaxed candidates per step",
+          "host_converged": true,
+          "host_symmetry_breaking_gain_meV_per_atom": 0.0,
+          "states": [
+            {
+              "x_per_formula_unit": 0.1,
+              "n_li": 2,
+              "converged": true,
+              "energy_eV": -454.51154,
+              "delta_V_percent": 2.057,
+              "axis_strain_percent": [
+                1.065,
+                1.2,
+                -0.216
+              ],
+              "max_abs_axis_strain_percent": 1.2,
+              "max_host_cation_displacement_A": 0.152,
+              "max_host_anion_displacement_A": 0.0788,
+              "average_voltage_V": 2.8115,
+              "e_above_hull_eV_per_atom": 0.0342,
+              "decomposes_to": [
+                "Cr2O3 (mp-19399)",
+                "CrO2 (mp-19177)",
+                "Li2CrO4 (mp-17159)"
+              ],
+              "step_voltage_V": 2.8115,
+              "flags": [],
+              "transformed_arrangement": {
+                "type": "rocksalt",
+                "converged": true,
+                "energy_eV": -446.53439,
+                "volume_A3": 693.593,
+                "n_atoms": 62,
+                "orderings_sampled": 12,
+                "orderings_relaxed": 3,
+                "formula": "Cr20Li2O40",
+                "energy_gain_over_host_framework_eV_per_fu": -0.3989
+              },
+              "layered_arrangement": {
+                "converged": true,
+                "energy_eV_per_fu": -22.37367,
+                "volume_A3_per_fu": 37.288,
+                "orderings_sampled": 10,
+                "orderings_relaxed": 3,
+                "formula": "Cr10LiO20",
+                "energy_gain_over_host_framework_eV_per_fu": -0.3519
+              },
+              "dM_proxy": {
+                "label": "dM_proxy",
+                "x_per_formula_unit": 0.1,
+                "host_moment_muB_per_fu": 2.0,
+                "counting": {
+                  "moment_muB_per_fu": 1.5,
+                  "dM_muB_per_Li": -5.0,
+                  "dM_percent_of_host_magnitude": -25.0,
+                  "net_moment_reverses": false
+                },
+                "transformed": null,
+                "dM_proxy_percent": -25.0,
+                "rule_applied": "counting with coupling rule",
+                "coupling_source": "thesis sec. 5.3.4: Cr3+ couples antiparallel to the Cr4+ lattice, -5 muB per Li",
+                "flags": []
+              }
+            },
+            {
+              "x_per_formula_unit": 0.2,
+              "n_li": 4,
+              "converged": true,
+              "energy_eV": -464.44342,
+              "delta_V_percent": 3.637,
+              "axis_strain_percent": [
+                2.702,
+                1.737,
+                -0.803
+              ],
+              "max_abs_axis_strain_percent": 2.702,
+              "max_host_cation_displacement_A": 0.1625,
+              "max_host_anion_displacement_A": 0.1929,
+              "average_voltage_V": 2.9361,
+              "e_above_hull_eV_per_atom": 0.0585,
+              "decomposes_to": [
+                "Cr2O3 (mp-19399)",
+                "CrO2 (mp-19177)",
+                "Li2CrO4 (mp-17159)"
+              ],
+              "step_voltage_V": 3.0607,
+              "flags": [
+                "conversion_likely"
+              ],
+              "transformed_arrangement": {
+                "type": "rocksalt",
+                "converged": true,
+                "energy_eV": -458.272,
+                "volume_A3": 709.254,
+                "n_atoms": 64,
+                "orderings_sampled": 12,
+                "orderings_relaxed": 3,
+                "formula": "Cr20Li4O40",
+                "energy_gain_over_host_framework_eV_per_fu": -0.3086
+              },
+              "layered_arrangement": {
+                "converged": true,
+                "energy_eV_per_fu": -23.00735,
+                "volume_A3_per_fu": 37.587,
+                "orderings_sampled": 12,
+                "orderings_relaxed": 3,
+                "formula": "Cr10Li2O20",
+                "energy_gain_over_host_framework_eV_per_fu": -0.2148
+              },
+              "dM_proxy": {
+                "label": "dM_proxy",
+                "x_per_formula_unit": 0.2,
+                "host_moment_muB_per_fu": 2.0,
+                "counting": {
+                  "moment_muB_per_fu": 1.0,
+                  "dM_muB_per_Li": -5.0,
+                  "dM_percent_of_host_magnitude": -50.0,
+                  "net_moment_reverses": false
+                },
+                "transformed": null,
+                "dM_proxy_percent": -50.0,
+                "rule_applied": "counting with coupling rule",
+                "coupling_source": "thesis sec. 5.3.4: Cr3+ couples antiparallel to the Cr4+ lattice, -5 muB per Li",
+                "flags": []
+              }
+            },
+            {
+              "x_per_formula_unit": 0.3,
+              "n_li": 6,
+              "converged": true,
+              "energy_eV": -474.35608,
+              "delta_V_percent": 5.52,
+              "axis_strain_percent": [
+                3.838,
+                2.711,
+                -1.048
+              ],
+              "max_abs_axis_strain_percent": 3.838,
+              "max_host_cation_displacement_A": 0.1681,
+              "max_host_anion_displacement_A": 0.2052,
+              "average_voltage_V": 2.9745,
+              "e_above_hull_eV_per_atom": 0.0816,
+              "decomposes_to": [
+                "Cr2O3 (mp-19399)",
+                "CrO2 (mp-19177)",
+                "Li2CrO4 (mp-17159)"
+              ],
+              "step_voltage_V": 3.0511,
+              "flags": [
+                "conversion_likely"
+              ],
+              "transformed_arrangement": {
+                "type": "rocksalt",
+                "converged": true,
+                "energy_eV": -470.32428,
+                "volume_A3": 707.014,
+                "n_atoms": 66,
+                "orderings_sampled": 12,
+                "orderings_relaxed": 3,
+                "formula": "Cr20Li6O40",
+                "energy_gain_over_host_framework_eV_per_fu": -0.2016
+              },
+              "layered_arrangement": {
+                "converged": true,
+                "energy_eV_per_fu": -23.62702,
+                "volume_A3_per_fu": 37.682,
+                "orderings_sampled": 12,
+                "orderings_relaxed": 3,
+                "formula": "Cr10Li3O20",
+                "energy_gain_over_host_framework_eV_per_fu": -0.0908
+              },
+              "dM_proxy": {
+                "label": "dM_proxy",
+                "x_per_formula_unit": 0.3,
+                "host_moment_muB_per_fu": 2.0,
+                "counting": {
+                  "moment_muB_per_fu": 0.5,
+                  "dM_muB_per_Li": -5.0,
+                  "dM_percent_of_host_magnitude": -75.0,
+                  "net_moment_reverses": false
+                },
+                "transformed": null,
+                "dM_proxy_percent": -75.0,
+                "rule_applied": "counting with coupling rule",
+                "coupling_source": "thesis sec. 5.3.4: Cr3+ couples antiparallel to the Cr4+ lattice, -5 muB per Li",
+                "flags": []
+              }
+            },
+            {
+              "x_per_formula_unit": 0.5,
+              "n_li": 10,
+              "converged": true,
+              "energy_eV": -494.75677,
+              "delta_V_percent": 9.706,
+              "axis_strain_percent": [
+                6.087,
+                4.865,
+                -1.372
+              ],
+              "max_abs_axis_strain_percent": 6.087,
+              "max_host_cation_displacement_A": 0.171,
+              "max_host_anion_displacement_A": 0.2054,
+              "average_voltage_V": 3.0627,
+              "e_above_hull_eV_per_atom": 0.0956,
+              "decomposes_to": [
+                "Cr2O3 (mp-19399)",
+                "Li2CrO4 (mp-17159)",
+                "LiCrO2 (mp-18793)"
+              ],
+              "step_voltage_V": 3.195,
+              "flags": [
+                "framework_change_favoured",
+                "conversion_likely",
+                "strain_caution"
+              ],
+              "transformed_arrangement": {
+                "type": "rocksalt",
+                "converged": true,
+                "energy_eV": -492.78613,
+                "volume_A3": 728.308,
+                "n_atoms": 70,
+                "orderings_sampled": 12,
+                "orderings_relaxed": 3,
+                "formula": "Cr20Li10O40",
+                "energy_gain_over_host_framework_eV_per_fu": -0.0985
+              },
+              "layered_arrangement": {
+                "converged": true,
+                "energy_eV_per_fu": -24.78815,
+                "volume_A3_per_fu": 37.377,
+                "orderings_sampled": 12,
+                "orderings_relaxed": 3,
+                "formula": "Cr10Li5O20",
+                "energy_gain_over_host_framework_eV_per_fu": 0.0503
+              },
+              "dM_proxy": {
+                "label": "dM_proxy",
+                "x_per_formula_unit": 0.5,
+                "host_moment_muB_per_fu": 2.0,
+                "counting": {
+                  "moment_muB_per_fu": -0.5,
+                  "dM_muB_per_Li": -5.0,
+                  "dM_percent_of_host_magnitude": -75.0,
+                  "net_moment_reverses": true
+                },
+                "transformed": null,
+                "dM_proxy_percent": [
+                  -75.0,
+                  null
+                ],
+                "rule_applied": "range: counting (framework kept) to framework rule (transformed)",
+                "coupling_source": "thesis sec. 5.3.4: Cr3+ couples antiparallel to the Cr4+ lattice, -5 muB per Li",
+                "flags": [
+                  "transformed_moment_unknown"
+                ]
+              }
+            }
+          ]
+        },
+        "ordering_temperature": {
+          "ordering": "ferromagnetic",
+          "temperature_K": 392.0,
+          "kind": "Tc",
+          "citation": "Thesis (hdl.handle.net/1721.1/44280), ch. 1 (392-395 K)",
+          "citation_verified": true,
+          "ordered_at_room_temperature": true,
+          "flags": []
+        }
+      },
+      "negative_controls": {
+        "NiO": {
+          "cell": "supercell of 16 formula units",
+          "host_e_above_hull_eV_per_atom": 0.0,
+          "method": "greedy Li insertion, best of 2 relaxed candidates per step",
+          "host_converged": true,
+          "host_symmetry_breaking_gain_meV_per_atom": 0.0,
+          "states": [
+            {
+              "x_per_formula_unit": 0.25,
+              "n_li": 4,
+              "converged": true,
+              "energy_eV": -163.93962,
+              "delta_V_percent": 19.597,
+              "axis_strain_percent": [
+                0.07,
+                22.668,
+                -0.527
+              ],
+              "max_abs_axis_strain_percent": 22.668,
+              "max_host_cation_displacement_A": 1.0384,
+              "max_host_anion_displacement_A": 1.001,
+              "average_voltage_V": -0.239,
+              "e_above_hull_eV_per_atom": 0.2465,
+              "decomposes_to": [
+                "Li2O (mp-1960)",
+                "Ni (mp-23)",
+                "NiO (mp-19009)"
+              ],
+              "step_voltage_V": -0.239,
+              "flags": [
+                "framework_changed",
+                "conversion_likely",
+                "strain_fail",
+                "voltage_not_positive"
+              ]
+            },
+            {
+              "x_per_formula_unit": 0.5,
+              "n_li": 8,
+              "converged": true,
+              "energy_eV": -173.73724,
+              "delta_V_percent": 40.737,
+              "axis_strain_percent": [
+                0.386,
+                47.98,
+                -2.706
+              ],
+              "max_abs_axis_strain_percent": 47.98,
+              "max_host_cation_displacement_A": 1.9212,
+              "max_host_anion_displacement_A": 1.9969,
+              "average_voltage_V": 0.1526,
+              "e_above_hull_eV_per_atom": 0.3654,
+              "decomposes_to": [
+                "Li2O (mp-1960)",
+                "Ni (mp-23)",
+                "NiO (mp-19009)"
+              ],
+              "step_voltage_V": 0.5442,
+              "flags": [
+                "framework_changed",
+                "conversion_likely",
+                "strain_fail"
+              ]
+            },
+            {
+              "x_per_formula_unit": 1.0,
+              "n_li": 16,
+              "converged": true,
+              "energy_eV": -198.15952,
+              "delta_V_percent": 107.615,
+              "axis_strain_percent": [
+                -0.389,
+                120.278,
+                -3.552
+              ],
+              "max_abs_axis_strain_percent": 120.278,
+              "max_host_cation_displacement_A": 4.0411,
+              "max_host_anion_displacement_A": 4.534,
+              "average_voltage_V": 0.6501,
+              "e_above_hull_eV_per_atom": 0.4432,
+              "decomposes_to": [
+                "Li2O (mp-1960)",
+                "Ni (mp-23)",
+                "NiO (mp-19009)"
+              ],
+              "step_voltage_V": 1.1476,
+              "flags": [
+                "framework_changed",
+                "conversion_likely",
+                "strain_fail"
+              ]
+            }
+          ],
+          "caught_by": [
+            "conversion_likely",
+            "framework_changed"
+          ],
+          "pass": true
+        },
+        "CoO": {
+          "cell": "supercell of 16 formula units",
+          "host_e_above_hull_eV_per_atom": 0.0903,
+          "method": "greedy Li insertion, best of 2 relaxed candidates per step",
+          "host_converged": true,
+          "host_symmetry_breaking_gain_meV_per_atom": 0.0,
+          "states": [
+            {
+              "x_per_formula_unit": 0.25,
+              "n_li": 4,
+              "converged": true,
+              "energy_eV": -203.63655,
+              "delta_V_percent": 32.073,
+              "axis_strain_percent": [
+                35.594,
+                -22.063,
+                25.092
+              ],
+              "max_abs_axis_strain_percent": 35.594,
+              "max_host_cation_displacement_A": 1.5681,
+              "max_host_anion_displacement_A": 0.7788,
+              "average_voltage_V": 1.1014,
+              "e_above_hull_eV_per_atom": 0.1718,
+              "decomposes_to": [
+                "Co (mp-102)",
+                "CoO (mp-22408)",
+                "Li6CoO4 (mp-18925)"
+              ],
+              "step_voltage_V": 1.1014,
+              "flags": [
+                "framework_changed",
+                "conversion_likely",
+                "strain_fail"
+              ]
+            },
+            {
+              "x_per_formula_unit": 0.5,
+              "n_li": 8,
+              "converged": true,
+              "energy_eV": -215.57098,
+              "delta_V_percent": 47.2,
+              "axis_strain_percent": [
+                55.058,
+                -20.083,
+                20.415
+              ],
+              "max_abs_axis_strain_percent": 55.058,
+              "max_host_cation_displacement_A": 2.3935,
+              "max_host_anion_displacement_A": 1.7513,
+              "average_voltage_V": 1.0899,
+              "e_above_hull_eV_per_atom": 0.2393,
+              "decomposes_to": [
+                "Co (mp-102)",
+                "CoO (mp-22408)",
+                "Li6CoO4 (mp-18925)"
+              ],
+              "step_voltage_V": 1.0784,
+              "flags": [
+                "framework_changed",
+                "conversion_likely",
+                "strain_fail"
+              ]
+            },
+            {
+              "x_per_formula_unit": 1.0,
+              "n_li": 16,
+              "converged": true,
+              "energy_eV": -236.68604,
+              "delta_V_percent": 76.629,
+              "axis_strain_percent": [
+                75.17,
+                -18.803,
+                24.842
+              ],
+              "max_abs_axis_strain_percent": 75.17,
+              "max_host_cation_displacement_A": 2.5888,
+              "max_host_anion_displacement_A": 2.1548,
+              "average_voltage_V": 0.912,
+              "e_above_hull_eV_per_atom": 0.398,
+              "decomposes_to": [
+                "Co (mp-102)",
+                "CoO (mp-22408)",
+                "Li6CoO4 (mp-18925)"
+              ],
+              "step_voltage_V": 0.7342,
+              "flags": [
+                "framework_changed",
+                "conversion_likely",
+                "strain_fail"
+              ]
+            }
+          ],
+          "caught_by": [
+            "conversion_likely",
+            "framework_changed"
+          ],
+          "pass": true
+        },
+        "Fe2O3": {
+          "cell": "supercell of 6 formula units",
+          "host_e_above_hull_eV_per_atom": 0.0,
+          "method": "greedy Li insertion, best of 2 relaxed candidates per step",
+          "host_converged": true,
+          "host_symmetry_breaking_gain_meV_per_atom": 0.0,
+          "states": [
+            {
+              "x_per_formula_unit": 0.5,
+              "n_li": 3,
+              "converged": true,
+              "energy_eV": -211.31442,
+              "delta_V_percent": 5.375,
+              "axis_strain_percent": [
+                -0.5,
+                -0.5,
+                6.437
+              ],
+              "max_abs_axis_strain_percent": 6.437,
+              "max_host_cation_displacement_A": 0.274,
+              "max_host_anion_displacement_A": 0.1651,
+              "average_voltage_V": 1.8938,
+              "e_above_hull_eV_per_atom": 0.0488,
+              "decomposes_to": [
+                "Fe2O3 (mp-19770)",
+                "FeO (mp-1274279)",
+                "LiFeO2 (mp-755709)"
+              ],
+              "step_voltage_V": 1.8938,
+              "flags": [
+                "framework_change_favoured"
+              ],
+              "transformed_arrangement": {
+                "type": "rocksalt",
+                "converged": true,
+                "energy_eV": -211.4483,
+                "volume_A3": 348.094,
+                "n_atoms": 33,
+                "orderings_sampled": 12,
+                "orderings_relaxed": 3,
+                "formula": "Fe12Li3O18",
+                "energy_gain_over_host_framework_eV_per_fu": 0.0223
+              }
+            },
+            {
+              "x_per_formula_unit": 1.0,
+              "n_li": 6,
+              "converged": true,
+              "energy_eV": -223.28506,
+              "delta_V_percent": 8.974,
+              "axis_strain_percent": [
+                -0.396,
+                -0.396,
+                9.842
+              ],
+              "max_abs_axis_strain_percent": 9.842,
+              "max_host_cation_displacement_A": 0.2842,
+              "max_host_anion_displacement_A": 0.1584,
+              "average_voltage_V": 1.9894,
+              "e_above_hull_eV_per_atom": 0.0735,
+              "decomposes_to": [
+                "FeO (mp-1274279)",
+                "LiFeO2 (mp-755709)"
+              ],
+              "step_voltage_V": 2.085,
+              "flags": [
+                "framework_change_favoured",
+                "conversion_likely",
+                "strain_caution"
+              ],
+              "transformed_arrangement": {
+                "type": "rocksalt",
+                "converged": true,
+                "energy_eV": -225.86482,
+                "volume_A3": 352.896,
+                "n_atoms": 36,
+                "orderings_sampled": 12,
+                "orderings_relaxed": 3,
+                "formula": "Fe12Li6O18",
+                "energy_gain_over_host_framework_eV_per_fu": 0.43
+              }
+            }
+          ],
+          "caught_by": [
+            "conversion_likely",
+            "framework_change_favoured"
+          ],
+          "pass": true
+        }
+      },
+      "reference_hosts": {
+        "LiCoO2": {
+          "method": "greedy Li extraction, best of 2 relaxed candidates per step",
+          "host_cell": {
+            "n_atoms": 24,
+            "abc_A": [
+              5.68103,
+              2.84052,
+              14.16014
+            ],
+            "angles_deg": [
+              90.0,
+              90.0,
+              120.0
+            ],
+            "volume_A3": 197.8893653858482,
+            "converged": true,
+            "symmetry_breaking_gain_meV_per_atom": 0.0
+          },
+          "states": {
+            "Li0.5CoO2": {
+              "li_removed": 3,
+              "li_total": 6,
+              "converged": true,
+              "delta_V_percent": 1.521,
+              "axis_strain_percent": [
+                -0.66,
+                -0.035,
+                2.447
+              ],
+              "max_abs_axis_strain_percent": 2.447,
+              "c_axis_strain_percent": 2.447,
+              "average_voltage_V": 3.4254,
+              "symmetry_breaking_gain_meV_per_atom": 0.02
+            },
+            "CoO2 (O3 stacking kept)": {
+              "li_removed": 6,
+              "li_total": 6,
+              "converged": true,
+              "delta_V_percent": 0.797,
+              "axis_strain_percent": [
+                -0.381,
+                -0.193,
+                1.444
+              ],
+              "max_abs_axis_strain_percent": 1.444,
+              "c_axis_strain_percent": 1.444,
+              "average_voltage_V": 3.601,
+              "symmetry_breaking_gain_meV_per_atom": 0.01
+            }
+          },
+          "checks": [
+            {
+              "state": "Li0.5CoO2",
+              "quantity": "c_axis_strain_percent",
+              "computed": 2.447,
+              "experiment": 2.5,
+              "tolerance": 3.0,
+              "ref": "Reimers & Dahn, J. Electrochem. Soc. 139, 2091 (1992), as summarised in PMC4235778 (secondary source)",
+              "within_tolerance": true
+            },
+            {
+              "state": "CoO2 (O3 stacking kept)",
+              "quantity": "average_voltage_V",
+              "computed": 3.601,
+              "experiment": 4.1,
+              "tolerance": 0.5,
+              "ref": "experimental average quoted in Isaacs, Patel & Wolverton, arXiv:2003.01757",
+              "within_tolerance": true
+            }
+          ],
+          "pass": true
+        },
+        "LiMn2O4": {
+          "method": "greedy Li extraction, best of 2 relaxed candidates per step",
+          "host_cell": {
+            "n_atoms": 14,
+            "abc_A": [
+              5.96354,
+              5.96601,
+              5.9431
+            ],
+            "angles_deg": [
+              59.849,
+              59.868,
+              59.932
+            ],
+            "volume_A3": 149.118368658151,
+            "converged": true,
+            "symmetry_breaking_gain_meV_per_atom": 18.33
+          },
+          "states": {
+            "Li0.5Mn2O4": {
+              "li_removed": 1,
+              "li_total": 2,
+              "converged": true,
+              "delta_V_percent": -2.378,
+              "axis_strain_percent": [
+                1.078,
+                -1.391,
+                1.333
+              ],
+              "max_abs_axis_strain_percent": 1.391,
+              "c_axis_strain_percent": 1.333,
+              "average_voltage_V": 3.7292,
+              "symmetry_breaking_gain_meV_per_atom": 0.01
+            },
+            "lambda-MnO2": {
+              "li_removed": 2,
+              "li_total": 2,
+              "converged": true,
+              "delta_V_percent": -6.008,
+              "axis_strain_percent": [
+                -2.241,
+                -2.341,
+                -1.91
+              ],
+              "max_abs_axis_strain_percent": 2.341,
+              "c_axis_strain_percent": -1.91,
+              "average_voltage_V": 3.8116,
+              "symmetry_breaking_gain_meV_per_atom": 0.0
+            }
+          },
+          "checks": [
+            {
+              "state": "lambda-MnO2",
+              "quantity": "delta_V_percent",
+              "computed": -6.008,
+              "experiment": -7.6,
+              "tolerance": 3.0,
+              "ref": "arXiv:cond-mat/0403163",
+              "within_tolerance": true
+            },
+            {
+              "state": "lambda-MnO2",
+              "quantity": "average_voltage_V",
+              "computed": 3.8116,
+              "experiment": 4.15,
+              "tolerance": 0.5,
+              "ref": "Zhou et al., Phys. Rev. B 70, 235121 (2004), Table I",
+              "within_tolerance": true
+            }
+          ],
+          "pass": true
+        }
+      },
+      "kinetics": {
+        "Fe3O4": {
+          "ion": "Li",
+          "supercell": [
+            1,
+            1,
+            1
+          ],
+          "n_host_atoms": 56,
+          "note": "dilute limit, fixed cell; symmetry-related hops assumed equivalent; universal potentials tend to underestimate barriers",
+          "host_distorted": true,
+          "site_offset_from_ideal_A": 0.8,
+          "site_frac_coords": [
+            0.0473,
+            0.6982,
+            0.8114
+          ],
+          "host_spacegroup_found": "Fd-3m",
+          "n_equivalent_sites_per_cell": 16,
+          "n_hops_within_cutoff": 96,
+          "hops": [
+            {
+              "class_index": 0,
+              "length_A": 2.97,
+              "direction_fractional": [
+                -0.25,
+                0.0,
+                0.25
+              ],
+              "direction_cartesian_unit": [
+                -0.707,
+                0.0,
+                0.707
+              ],
+              "ion_displacement_A": 3.48,
+              "end_point_converged": true,
+              "end_point_drift_A": 0.567,
+              "end_point_energy_vs_start_eV": -0.07,
+              "converged": false,
+              "climbing_image": false,
+              "n_images": 7,
+              "steps": 300,
+              "barrier_eV": 0.1341,
+              "reverse_barrier_eV": 0.1425,
+              "profile_eV": [
+                0.0,
+                -0.0776,
+                -0.1018,
+                0.0323,
+                -0.0746,
+                -0.0615,
+                -0.1102,
+                -0.0134,
+                -0.07
+              ]
+            },
+            {
+              "class_index": 0,
+              "length_A": 2.97,
+              "direction_fractional": [
+                0.0,
+                -0.25,
+                -0.25
+              ],
+              "direction_cartesian_unit": [
+                0.0,
+                -0.707,
+                -0.707
+              ],
+              "ion_displacement_A": 3.21,
+              "end_point_converged": true,
+              "end_point_drift_A": 0.034,
+              "end_point_energy_vs_start_eV": 0.3379,
+              "converged": true,
+              "climbing_image": true,
+              "n_images": 7,
+              "steps": 81,
+              "barrier_eV": 0.411,
+              "reverse_barrier_eV": 0.1681,
+              "profile_eV": [
+                0.0,
+                -0.0719,
+                -0.0117,
+                0.1095,
+                0.0261,
+                -0.0586,
+                0.0648,
+                0.3391,
+                0.3379
+              ]
+            },
+            {
+              "class_index": 0,
+              "length_A": 2.97,
+              "direction_fractional": [
+                0.0,
+                0.25,
+                0.25
+              ],
+              "direction_cartesian_unit": [
+                -0.0,
+                0.707,
+                0.707
+              ],
+              "ion_displacement_A": 2.71,
+              "end_point_converged": true,
+              "end_point_drift_A": 0.56,
+              "end_point_energy_vs_start_eV": 0.1136,
+              "converged": true,
+              "climbing_image": true,
+              "n_images": 7,
+              "steps": 227,
+              "barrier_eV": 0.3866,
+              "reverse_barrier_eV": 0.3187,
+              "profile_eV": [
+                0.0,
+                0.0457,
+                -0.0656,
+                -0.0777,
+                -0.0815,
+                -0.0936,
+                -0.0824,
+                -0.2729,
+                0.1136
+              ]
+            },
+            {
+              "class_index": 0,
+              "length_A": 2.97,
+              "direction_fractional": [
+                -0.25,
+                0.25,
+                0.0
+              ],
+              "direction_cartesian_unit": [
+                -0.707,
+                0.707,
+                0.0
+              ],
+              "ion_displacement_A": 3.24,
+              "end_point_converged": true,
+              "end_point_drift_A": 0.516,
+              "end_point_energy_vs_start_eV": -0.1759,
+              "converged": true,
+              "climbing_image": true,
+              "n_images": 7,
+              "steps": 110,
+              "barrier_eV": 0.0725,
+              "reverse_barrier_eV": 0.2104,
+              "profile_eV": [
+                0.0,
+                -0.0371,
+                0.0345,
+                -0.0694,
+                -0.0751,
+                -0.0657,
+                -0.0026,
+                -0.1367,
+                -0.1759
+              ]
+            },
+            {
+              "class_index": 0,
+              "length_A": 2.97,
+              "direction_fractional": [
+                0.25,
+                -0.25,
+                0.0
+              ],
+              "direction_cartesian_unit": [
+                0.707,
+                -0.707,
+                -0.0
+              ],
+              "ion_displacement_A": 1.98,
+              "end_point_converged": true,
+              "end_point_drift_A": 0.593,
+              "end_point_energy_vs_start_eV": -0.0354,
+              "converged": true,
+              "climbing_image": false,
+              "n_images": 7,
+              "steps": 354,
+              "barrier_eV": 0.0739,
+              "reverse_barrier_eV": 0.0606,
+              "profile_eV": [
+                0.0,
+                -0.0219,
+                -0.0606,
+                -0.013,
+                0.0094,
+                0.0132,
+                -0.0427,
+                -0.0119,
+                -0.0354
+              ]
+            },
+            {
+              "class_index": 0,
+              "length_A": 2.97,
+              "direction_fractional": [
+                0.25,
+                0.0,
+                -0.25
+              ],
+              "direction_cartesian_unit": [
+                0.707,
+                -0.0,
+                -0.707
+              ],
+              "ion_displacement_A": 2.84,
+              "end_point_converged": true,
+              "end_point_drift_A": 0.612,
+              "end_point_energy_vs_start_eV": 0.0095,
+              "converged": true,
+              "climbing_image": true,
+              "n_images": 7,
+              "steps": 80,
+              "barrier_eV": 0.191,
+              "reverse_barrier_eV": 0.1181,
+              "profile_eV": [
+                0.0,
+                0.0391,
+                -0.0732,
+                0.0442,
+                -0.0739,
+                0.1111,
+                0.1171,
+                0.0606,
+                0.0095
+              ]
+            }
+          ],
+          "hop_classes": [
+            {
+              "class_index": 0,
+              "length_A": 2.97,
+              "n_sampled": 6,
+              "n_converged": 5,
+              "barrier_eV": 0.2104,
+              "barrier_min_eV": 0.0739,
+              "barrier_max_eV": 0.411
+            }
+          ],
+          "percolation_barrier_eV_by_axis": {
+            "a": 0.2104,
+            "b": 0.2104,
+            "c": 0.2104
+          },
+          "percolation_barrier_eV": 0.2104,
+          "n_hop_classes_not_converged": 0,
+          "flags": []
+        },
+        "CrO2": {
+          "ion": "Li",
+          "supercell": [
+            2,
+            2,
+            3
+          ],
+          "n_host_atoms": 72,
+          "note": "dilute limit, fixed cell; symmetry-related hops assumed equivalent; universal potentials tend to underestimate barriers",
+          "host_distorted": false,
+          "site_offset_from_ideal_A": 0.026,
+          "site_frac_coords": [
+            0.0008,
+            0.4998,
+            0.5086
+          ],
+          "host_spacegroup_found": "P4_2/mnm",
+          "n_equivalent_sites_per_cell": 4,
+          "n_hops_within_cutoff": 104,
+          "hops": [
+            {
+              "class_index": 0,
+              "length_A": 1.46,
+              "direction_fractional": [
+                0.0,
+                0.0,
+                -0.5
+              ],
+              "direction_cartesian_unit": [
+                -0.0,
+                -0.0,
+                -1.0
+              ],
+              "ion_displacement_A": 1.52,
+              "end_point_converged": true,
+              "end_point_drift_A": 0.0,
+              "end_point_energy_vs_start_eV": 0.004,
+              "converged": true,
+              "climbing_image": true,
+              "n_images": 5,
+              "steps": 10,
+              "barrier_eV": 0.0113,
+              "reverse_barrier_eV": 0.0073,
+              "profile_eV": [
+                0.0,
+                0.004,
+                0.0089,
+                0.0105,
+                0.0113,
+                0.0083,
+                0.004
+              ]
+            },
+            {
+              "class_index": 1,
+              "length_A": 3.13,
+              "direction_fractional": [
+                -0.5,
+                -0.5,
+                0.0
+              ],
+              "direction_cartesian_unit": [
+                -0.707,
+                -0.707,
+                -0.0
+              ],
+              "ion_displacement_A": 3.18,
+              "end_point_converged": true,
+              "end_point_drift_A": 0.0,
+              "end_point_energy_vs_start_eV": 0.004,
+              "converged": true,
+              "climbing_image": true,
+              "n_images": 7,
+              "steps": 61,
+              "barrier_eV": 2.1277,
+              "reverse_barrier_eV": 2.1237,
+              "profile_eV": [
+                0.0,
+                0.0048,
+                0.0091,
+                0.1887,
+                2.1277,
+                0.1795,
+                0.0092,
+                0.0047,
+                0.004
+              ]
+            },
+            {
+              "class_index": 2,
+              "length_A": 3.45,
+              "direction_fractional": [
+                -0.5,
+                -0.5,
+                -0.5
+              ],
+              "direction_cartesian_unit": [
+                -0.64,
+                -0.64,
+                -0.425
+              ],
+              "ion_displacement_A": 3.52,
+              "end_point_converged": true,
+              "end_point_drift_A": 0.0,
+              "end_point_energy_vs_start_eV": 0.0039,
+              "converged": true,
+              "climbing_image": true,
+              "n_images": 8,
+              "steps": 51,
+              "barrier_eV": 2.1279,
+              "reverse_barrier_eV": 2.124,
+              "profile_eV": [
+                0.0,
+                0.0062,
+                0.0108,
+                0.2011,
+                1.4061,
+                2.1279,
+                1.6458,
+                0.6951,
+                0.1324,
+                0.0039
+              ]
+            },
+            {
+              "class_index": 3,
+              "length_A": 4.28,
+              "direction_fractional": [
+                -0.5,
+                -0.5,
+                -1.0
+              ],
+              "direction_cartesian_unit": [
+                -0.515,
+                -0.515,
+                -0.685
+              ],
+              "ion_displacement_A": 4.38,
+              "end_point_converged": true,
+              "end_point_drift_A": 0.0,
+              "end_point_energy_vs_start_eV": 0.004,
+              "converged": true,
+              "climbing_image": true,
+              "n_images": 10,
+              "steps": 50,
+              "barrier_eV": 2.1279,
+              "reverse_barrier_eV": 2.1239,
+              "profile_eV": [
+                0.0,
+                0.0066,
+                0.0093,
+                0.1777,
+                1.1357,
+                2.0214,
+                2.1279,
+                1.1861,
+                0.189,
+                0.0085,
+                0.0071,
+                0.004
+              ]
+            },
+            {
+              "class_index": 4,
+              "length_A": 4.42,
+              "direction_fractional": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "direction_cartesian_unit": [
+                -1.0,
+                -0.0,
+                -0.0
+              ],
+              "ion_displacement_A": 4.49,
+              "end_point_converged": true,
+              "end_point_drift_A": 0.0,
+              "end_point_energy_vs_start_eV": 0.004,
+              "converged": true,
+              "climbing_image": true,
+              "n_images": 11,
+              "steps": 173,
+              "barrier_eV": 2.1277,
+              "reverse_barrier_eV": 2.1262,
+              "profile_eV": [
+                0.0,
+                0.0044,
+                0.0086,
+                0.0276,
+                1.5339,
+                1.539,
+                0.0083,
+                2.1277,
+                1.2067,
+                0.0718,
+                0.0061,
+                0.0015,
+                0.004
+              ]
+            }
+          ],
+          "hop_classes": [
+            {
+              "class_index": 0,
+              "length_A": 1.46,
+              "n_sampled": 1,
+              "n_converged": 1,
+              "barrier_eV": 0.0113,
+              "barrier_min_eV": 0.0113,
+              "barrier_max_eV": 0.0113
+            },
+            {
+              "class_index": 1,
+              "length_A": 3.13,
+              "n_sampled": 1,
+              "n_converged": 1,
+              "barrier_eV": 2.1277,
+              "barrier_min_eV": 2.1277,
+              "barrier_max_eV": 2.1277
+            },
+            {
+              "class_index": 2,
+              "length_A": 3.45,
+              "n_sampled": 1,
+              "n_converged": 1,
+              "barrier_eV": 2.1279,
+              "barrier_min_eV": 2.1279,
+              "barrier_max_eV": 2.1279
+            },
+            {
+              "class_index": 3,
+              "length_A": 4.28,
+              "n_sampled": 1,
+              "n_converged": 1,
+              "barrier_eV": 2.1279,
+              "barrier_min_eV": 2.1279,
+              "barrier_max_eV": 2.1279
+            },
+            {
+              "class_index": 4,
+              "length_A": 4.42,
+              "n_sampled": 1,
+              "n_converged": 1,
+              "barrier_eV": 2.1277,
+              "barrier_min_eV": 2.1277,
+              "barrier_max_eV": 2.1277
+            }
+          ],
+          "percolation_barrier_eV_by_axis": {
+            "a": 2.1277,
+            "b": 2.1277,
+            "c": 0.0113
+          },
+          "percolation_barrier_eV": 0.0113,
+          "n_hop_classes_not_converged": 0,
+          "flags": []
+        }
+      }
+    },
+    "chgnet": {
+      "li_bcc_reference": {
+        "energy_eV_per_atom": -1.88025,
+        "a_A": 3.4195,
+        "converged": true
+      },
+      "Fe3O4": {
+        "host_cell": {
+          "n_atoms": 14,
+          "energy_eV": -112.03949,
+          "volume_A3": 157.6684,
+          "abc_A": [
+            6.07032,
+            6.07381,
+            6.07704
+          ],
+          "angles_deg": [
+            59.942,
+            60.01,
+            59.417
+          ],
+          "max_force_eV_per_A": 0.01855,
+          "max_stress_GPa": 0.13657,
+          "steps": 54,
+          "converged": true,
+          "lowest_energy_start": "rattled",
+          "symmetry_breaking_gain_meV_per_atom": 8.17
+        },
+        "lattice_vs_experiment": {
+          "a": {
+            "calc_A": 8.5757,
+            "vs_experiment": {
+              "ref_A": 8.396,
+              "error_percent": 2.14,
+              "warning": false
+            },
+            "vs_mp_dft": {
+              "reference": "GGA+U task aaaabcoo",
+              "ref_A": 8.5663,
+              "error_percent": 0.11,
+              "within_tolerance": true
+            }
+          }
+        },
+        "li_sites": {
+          "n_distinct_candidates": 13,
+          "relaxed": [
+            {
+              "start_frac_coords": [
+                0.9291,
+                0.9873,
+                0.5004
+              ],
+              "start_d_li_o_A": 1.954,
+              "start_d_li_m_A": 1.954,
+              "energy_eV": -115.62228,
+              "converged": true
+            },
+            {
+              "start_frac_coords": [
+                0.9278,
+                0.0632,
+                0.0047
+              ],
+              "start_d_li_o_A": 1.942,
+              "start_d_li_m_A": 1.942,
+              "energy_eV": -115.70131,
+              "converged": true
+            },
+            {
+              "start_frac_coords": [
+                0.1087,
+                0.1157,
+                0.6261
+              ],
+              "start_d_li_o_A": 1.898,
+              "start_d_li_m_A": 1.898,
+              "energy_eV": -115.41034,
+              "converged": true
+            },
+            {
+              "start_frac_coords": [
+                0.4935,
+                0.9982,
+                0.9288
+              ],
+              "start_d_li_o_A": 1.869,
+              "start_d_li_m_A": 1.869,
+              "energy_eV": -115.7012,
+              "converged": true
+            }
+          ]
+        },
+        "x=0.5_per_formula_unit": {
+          "li_start_frac_coords": [
+            0.9278,
+            0.0632,
+            0.0047
+          ],
+          "lithiated_cell": {
+            "n_atoms": 15,
+            "energy_eV": -115.70131,
+            "volume_A3": 163.77061,
+            "abc_A": [
+              6.31695,
+              6.31999,
+              6.31792
+            ],
+            "angles_deg": [
+              56.335,
+              56.395,
+              56.661
+            ],
+            "max_force_eV_per_A": 0.01499,
+            "max_stress_GPa": 0.19058,
+            "steps": 64,
+            "converged": true
+          },
+          "delta_V_percent": 3.87,
+          "axis_strain_percent": [
+            4.063,
+            4.053,
+            3.964
+          ],
+          "max_abs_axis_strain_percent": 4.063,
+          "insertion_voltage_V": 1.7816,
+          "max_host_cation_displacement_A": 0.3111,
+          "max_host_anion_displacement_A": 0.1988,
+          "chgnet_magmoms": {
+            "note": "unsigned site magnitudes; not a net moment and not an ordering",
+            "per_species_muB": {
+              "Fe": {
+                "host_mean": 4.242,
+                "lithiated_mean": 4.134,
+                "host_min_max": [
+                  3.976,
+                  4.377
+                ],
+                "lithiated_min_max": [
+                  3.835,
+                  4.412
+                ]
+              },
+              "O": {
+                "host_mean": 0.301,
+                "lithiated_mean": 0.232,
+                "host_min_max": [
+                  0.277,
+                  0.326
+                ],
+                "lithiated_min_max": [
+                  0.205,
+                  0.245
+                ]
+              }
+            },
+            "largest_site_changes": [
+              {
+                "site": 5,
+                "species": "Fe",
+                "host": 4.376,
+                "lithiated": 3.835
+              },
+              {
+                "site": 0,
+                "species": "Fe",
+                "host": 4.369,
+                "lithiated": 3.866
+              },
+              {
+                "site": 1,
+                "species": "Fe",
+                "host": 4.37,
+                "lithiated": 3.868
+              }
+            ],
+            "li_magnitude_muB": 0.024
+          },
+          "reduced_site_assignment": {
+            "sites": [
+              5
+            ],
+            "species": [
+              "Fe"
+            ],
+            "changes_muB": [
+              0.541
+            ],
+            "next_largest_change_muB": 0.503,
+            "resolved": false
+          }
+        },
+        "dilute_x=0.0625_per_formula_unit": {
+          "supercell": [
+            2,
+            2,
+            2
+          ],
+          "host_cell": {
+            "n_atoms": 112,
+            "energy_eV": -896.31592,
+            "volume_A3": 1261.3472,
+            "abc_A": [
+              12.14063,
+              12.14762,
+              12.15408
+            ],
+            "angles_deg": [
+              59.942,
+              60.01,
+              59.417
+            ],
+            "max_force_eV_per_A": 0.01856,
+            "max_stress_GPa": 0.13656,
+            "steps": 0,
+            "converged": true,
+            "lowest_energy_start": "symmetric",
+            "symmetry_breaking_gain_meV_per_atom": 0.0
+          },
+          "lithiated_cell": {
+            "n_atoms": 113,
+            "energy_eV": -899.91101,
+            "volume_A3": 1268.32122,
+            "abc_A": [
+              12.20519,
+              12.21082,
+              12.20586
+            ],
+            "angles_deg": [
+              59.595,
+              59.659,
+              58.917
+            ],
+            "max_force_eV_per_A": 0.0171,
+            "max_stress_GPa": 0.20033,
+            "steps": 124,
+            "converged": true
+          },
+          "delta_V_percent": 0.553,
+          "axis_strain_percent": [
+            0.532,
+            0.52,
+            0.426
+          ],
+          "max_abs_axis_strain_percent": 0.532,
+          "insertion_voltage_V": 1.7148,
+          "max_host_cation_displacement_A": 0.3794,
+          "max_host_anion_displacement_A": 0.3064,
+          "chgnet_magmoms": {
+            "note": "unsigned site magnitudes; not a net moment and not an ordering",
+            "per_species_muB": {
+              "Fe": {
+                "host_mean": 4.242,
+                "lithiated_mean": 4.227,
+                "host_min_max": [
+                  3.976,
+                  4.377
+                ],
+                "lithiated_min_max": [
+                  3.863,
+                  4.399
+                ]
+              },
+              "O": {
+                "host_mean": 0.302,
+                "lithiated_mean": 0.289,
+                "host_min_max": [
+                  0.277,
+                  0.326
+                ],
+                "lithiated_min_max": [
+                  0.129,
+                  0.332
+                ]
+              }
+            },
+            "largest_site_changes": [
+              {
+                "site": 3,
+                "species": "Fe",
+                "host": 4.369,
+                "lithiated": 3.863
+              },
+              {
+                "site": 12,
+                "species": "Fe",
+                "host": 4.37,
+                "lithiated": 3.878
+              },
+              {
+                "site": 92,
+                "species": "O",
+                "host": 0.277,
+                "lithiated": 0.129
+              }
+            ],
+            "li_magnitude_muB": 0.025
+          }
+        },
+        "composition_sweep": {
+          "cell": "primitive spinel cell, 2 formula units",
+          "method": "all symmetry-distinct arrangements relaxed; lowest energy kept per class",
+          "host_symmetry_breaking_gain_meV_per_atom": 8.17,
+          "reference_state": {
+            "from": "start with 1 Fe displaced, relaxed back to spinel",
+            "energy_eV": -112.0956,
+            "below_relaxed_host_eV_per_fu": 0.0281
+          },
+          "states": [
+            {
+              "x_per_formula_unit": 0.0,
+              "by_number_of_8a_Fe_moved_at_start": {
+                "0": {
+                  "n_arrangements": 1,
+                  "n_not_converged": 0,
+                  "x_per_formula_unit": 0.0,
+                  "n_li": 0,
+                  "converged": true,
+                  "energy_eV": -112.03949,
+                  "delta_V_percent": -1.6,
+                  "axis_strain_percent": [
+                    -0.48,
+                    -0.442,
+                    -0.251
+                  ],
+                  "max_abs_axis_strain_percent": 0.48,
+                  "max_host_cation_displacement_A": 0.0679,
+                  "max_host_anion_displacement_A": 0.146,
+                  "chgnet_tm_magnitudes_muB_unsigned": [
+                    3.98,
+                    3.98,
+                    4.37,
+                    4.37,
+                    4.38,
+                    4.38
+                  ]
+                },
+                "1": {
+                  "n_arrangements": 2,
+                  "n_not_converged": 0,
+                  "x_per_formula_unit": 0.0,
+                  "n_li": 0,
+                  "converged": true,
+                  "energy_eV": -112.0956,
+                  "delta_V_percent": 0.0,
+                  "axis_strain_percent": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "max_abs_axis_strain_percent": 0.0,
+                  "max_host_cation_displacement_A": 0.0,
+                  "max_host_anion_displacement_A": 0.0,
+                  "chgnet_tm_magnitudes_muB_unsigned": [
+                    3.83,
+                    3.83,
+                    4.42,
+                    4.42,
+                    4.42,
+                    4.42
+                  ]
+                },
+                "2": {
+                  "n_arrangements": 3,
+                  "n_not_converged": 0,
+                  "x_per_formula_unit": 0.0,
+                  "n_li": 0,
+                  "converged": true,
+                  "energy_eV": -111.36736,
+                  "delta_V_percent": -2.336,
+                  "axis_strain_percent": [
+                    -1.573,
+                    -1.583,
+                    1.172
+                  ],
+                  "max_abs_axis_strain_percent": 1.583,
+                  "max_host_cation_displacement_A": 1.6728,
+                  "max_host_anion_displacement_A": 0.2802,
+                  "chgnet_tm_magnitudes_muB_unsigned": [
+                    3.8,
+                    3.81,
+                    4.36,
+                    4.36,
+                    4.37,
+                    4.37
+                  ]
+                }
+              },
+              "lowest_energy_start": "1 of 2 tetrahedral Fe moved",
+              "lowest_energy_eV": -112.0956,
+              "delta_V_percent": 0.0,
+              "max_host_cation_displacement_A": 0.0,
+              "spinel_framework_survives_relaxation": true,
+              "framework_status": "retained",
+              "flags": []
+            },
+            {
+              "x_per_formula_unit": 0.5,
+              "by_number_of_8a_Fe_moved_at_start": {
+                "0": {
+                  "n_arrangements": 2,
+                  "n_not_converged": 0,
+                  "x_per_formula_unit": 0.5,
+                  "n_li": 1,
+                  "converged": true,
+                  "energy_eV": -115.70078,
+                  "delta_V_percent": 2.294,
+                  "axis_strain_percent": [
+                    -1.846,
+                    -1.908,
+                    3.66
+                  ],
+                  "max_abs_axis_strain_percent": 3.66,
+                  "max_host_cation_displacement_A": 0.3449,
+                  "max_host_anion_displacement_A": 0.1431,
+                  "average_voltage_V": 1.7249,
+                  "chgnet_tm_magnitudes_muB_unsigned": [
+                    3.84,
+                    3.87,
+                    3.87,
+                    4.41,
+                    4.41,
+                    4.41
+                  ]
+                },
+                "1": {
+                  "n_arrangements": 4,
+                  "n_not_converged": 0,
+                  "x_per_formula_unit": 0.5,
+                  "n_li": 1,
+                  "converged": true,
+                  "energy_eV": -115.7957,
+                  "delta_V_percent": 3.119,
+                  "axis_strain_percent": [
+                    -1.108,
+                    0.873,
+                    0.253
+                  ],
+                  "max_abs_axis_strain_percent": 1.108,
+                  "max_host_cation_displacement_A": 1.512,
+                  "max_host_anion_displacement_A": 0.2669,
+                  "average_voltage_V": 1.8199,
+                  "chgnet_tm_magnitudes_muB_unsigned": [
+                    3.87,
+                    3.96,
+                    3.96,
+                    4.34,
+                    4.4,
+                    4.4
+                  ]
+                },
+                "2": {
+                  "n_arrangements": 4,
+                  "n_not_converged": 0,
+                  "x_per_formula_unit": 0.5,
+                  "n_li": 1,
+                  "converged": true,
+                  "energy_eV": -116.12416,
+                  "delta_V_percent": -0.016,
+                  "axis_strain_percent": [
+                    -0.25,
+                    -0.209,
+                    -0.282
+                  ],
+                  "max_abs_axis_strain_percent": 0.282,
+                  "max_host_cation_displacement_A": 1.6991,
+                  "max_host_anion_displacement_A": 0.2725,
+                  "average_voltage_V": 2.1483,
+                  "chgnet_tm_magnitudes_muB_unsigned": [
+                    3.93,
+                    3.94,
+                    3.95,
+                    3.96,
+                    4.31,
+                    4.38
+                  ]
+                }
+              },
+              "lowest_energy_start": "2 of 2 tetrahedral Fe moved",
+              "lowest_energy_eV": -116.12416,
+              "delta_V_percent": -0.016,
+              "max_host_cation_displacement_A": 1.6991,
+              "spinel_framework_survives_relaxation": true,
+              "framework_status": "change_favoured",
+              "energy_gain_over_spinel_eV_per_fu": 0.2117,
+              "average_voltage_V": 2.1483,
+              "step_voltage_V": 2.1483,
+              "flags": [
+                "framework_change_favoured"
+              ]
+            },
+            {
+              "x_per_formula_unit": 1.0,
+              "by_number_of_8a_Fe_moved_at_start": {
+                "0": {
+                  "n_arrangements": 3,
+                  "n_not_converged": 0,
+                  "x_per_formula_unit": 1.0,
+                  "n_li": 2,
+                  "converged": true,
+                  "energy_eV": -120.62427,
+                  "delta_V_percent": 0.445,
+                  "axis_strain_percent": [
+                    1.708,
+                    -0.355,
+                    -0.779
+                  ],
+                  "max_abs_axis_strain_percent": 1.708,
+                  "max_host_cation_displacement_A": 1.695,
+                  "max_host_anion_displacement_A": 0.3428,
+                  "average_voltage_V": 2.3841,
+                  "chgnet_tm_magnitudes_muB_unsigned": [
+                    3.68,
+                    3.86,
+                    3.93,
+                    3.93,
+                    4.3,
+                    4.35
+                  ]
+                },
+                "1": {
+                  "n_arrangements": 4,
+                  "n_not_converged": 0,
+                  "x_per_formula_unit": 1.0,
+                  "n_li": 2,
+                  "converged": true,
+                  "energy_eV": -120.64301,
+                  "delta_V_percent": 1.514,
+                  "axis_strain_percent": [
+                    0.394,
+                    0.853,
+                    0.128
+                  ],
+                  "max_abs_axis_strain_percent": 0.853,
+                  "max_host_cation_displacement_A": 1.7156,
+                  "max_host_anion_displacement_A": 0.2914,
+                  "average_voltage_V": 2.3935,
+                  "chgnet_tm_magnitudes_muB_unsigned": [
+                    3.88,
+                    3.88,
+                    3.88,
+                    3.88,
+                    4.29,
+                    4.29
+                  ]
+                },
+                "2": {
+                  "n_arrangements": 3,
+                  "n_not_converged": 0,
+                  "x_per_formula_unit": 1.0,
+                  "n_li": 2,
+                  "converged": true,
+                  "energy_eV": -120.64326,
+                  "delta_V_percent": 1.388,
+                  "axis_strain_percent": [
+                    0.507,
+                    0.55,
+                    0.335
+                  ],
+                  "max_abs_axis_strain_percent": 0.55,
+                  "max_host_cation_displacement_A": 1.7078,
+                  "max_host_anion_displacement_A": 0.2844,
+                  "average_voltage_V": 2.3936,
+                  "chgnet_tm_magnitudes_muB_unsigned": [
+                    3.88,
+                    3.88,
+                    3.88,
+                    3.88,
+                    4.29,
+                    4.29
+                  ]
+                }
+              },
+              "lowest_energy_start": "2 of 2 tetrahedral Fe moved",
+              "lowest_energy_eV": -120.64326,
+              "delta_V_percent": 1.388,
+              "max_host_cation_displacement_A": 1.7078,
+              "spinel_framework_survives_relaxation": false,
+              "framework_status": "changed",
+              "average_voltage_V": 2.3936,
+              "step_voltage_V": 2.6388,
+              "flags": [
+                "framework_changed"
+              ]
+            },
+            {
+              "x_per_formula_unit": 2.0,
+              "by_number_of_8a_Fe_moved_at_start": {
+                "0": {
+                  "n_arrangements": 1,
+                  "n_not_converged": 0,
+                  "x_per_formula_unit": 2.0,
+                  "n_li": 4,
+                  "converged": true,
+                  "energy_eV": -125.9535,
+                  "delta_V_percent": 13.711,
+                  "axis_strain_percent": [
+                    -1.229,
+                    7.525,
+                    8.98
+                  ],
+                  "max_abs_axis_strain_percent": 8.98,
+                  "max_host_cation_displacement_A": 1.3559,
+                  "max_host_anion_displacement_A": 0.3951,
+                  "average_voltage_V": 1.5842,
+                  "chgnet_tm_magnitudes_muB_unsigned": [
+                    3.76,
+                    3.76,
+                    3.77,
+                    3.77,
+                    3.79,
+                    3.79
+                  ]
+                },
+                "1": {
+                  "n_arrangements": 2,
+                  "n_not_converged": 0,
+                  "x_per_formula_unit": 2.0,
+                  "n_li": 4,
+                  "converged": true,
+                  "energy_eV": -126.71938,
+                  "delta_V_percent": 19.502,
+                  "axis_strain_percent": [
+                    5.583,
+                    26.407,
+                    4.887
+                  ],
+                  "max_abs_axis_strain_percent": 26.407,
+                  "max_host_cation_displacement_A": 1.938,
+                  "max_host_anion_displacement_A": 0.8008,
+                  "average_voltage_V": 1.7757,
+                  "chgnet_tm_magnitudes_muB_unsigned": [
+                    3.6,
+                    3.66,
+                    3.7,
+                    3.71,
+                    3.76,
+                    3.99
+                  ]
+                },
+                "2": {
+                  "n_arrangements": 3,
+                  "n_not_converged": 0,
+                  "x_per_formula_unit": 2.0,
+                  "n_li": 4,
+                  "converged": true,
+                  "energy_eV": -126.67163,
+                  "delta_V_percent": 11.454,
+                  "axis_strain_percent": [
+                    6.545,
+                    2.398,
+                    1.126
+                  ],
+                  "max_abs_axis_strain_percent": 6.545,
+                  "max_host_cation_displacement_A": 1.778,
+                  "max_host_anion_displacement_A": 0.5328,
+                  "average_voltage_V": 1.7638,
+                  "chgnet_tm_magnitudes_muB_unsigned": [
+                    3.56,
+                    3.69,
+                    3.84,
+                    3.84,
+                    3.86,
+                    3.86
+                  ]
+                }
+              },
+              "lowest_energy_start": "1 of 2 tetrahedral Fe moved",
+              "lowest_energy_eV": -126.71938,
+              "delta_V_percent": 19.502,
+              "max_host_cation_displacement_A": 1.938,
+              "spinel_framework_survives_relaxation": false,
+              "framework_status": "changed",
+              "average_voltage_V": 1.7757,
+              "step_voltage_V": 1.1578,
+              "flags": [
+                "framework_changed",
+                "strain_fail"
+              ]
+            }
+          ]
+        }
+      },
+      "CrO2": {
+        "host_cell": {
+          "n_atoms": 6,
+          "energy_eV": -50.96029,
+          "volume_A3": 60.30648,
+          "abc_A": [
+            4.44028,
+            4.44028,
+            3.05874
+          ],
+          "angles_deg": [
+            90.0,
+            90.0,
+            90.0
+          ],
+          "max_force_eV_per_A": 0.00632,
+          "max_stress_GPa": 0.2936,
+          "steps": 35,
+          "converged": true,
+          "lowest_energy_start": "symmetric",
+          "symmetry_breaking_gain_meV_per_atom": 0.27
+        },
+        "lattice_vs_experiment": {
+          "a": {
+            "calc_A": 4.4403,
+            "vs_experiment": {
+              "ref_A": 4.421,
+              "error_percent": 0.436,
+              "warning": false
+            },
+            "vs_mp_dft": {
+              "reference": "GGA+U task aaacussf",
+              "ref_A": 4.4909,
+              "error_percent": -1.128,
+              "within_tolerance": true
+            }
+          },
+          "c": {
+            "calc_A": 3.0587,
+            "vs_experiment": {
+              "ref_A": 2.916,
+              "error_percent": 4.895,
+              "warning": true
+            },
+            "vs_mp_dft": {
+              "reference": "GGA+U task aaacussf",
+              "ref_A": 2.9873,
+              "error_percent": 2.391,
+              "within_tolerance": false,
+              "warning": true
+            }
+          }
+        },
+        "li_sites": {
+          "n_distinct_candidates": 3,
+          "relaxed": [
+            {
+              "start_frac_coords": [
+                0.0,
+                0.5,
+                0.75
+              ],
+              "start_d_li_o_A": 1.777,
+              "start_d_li_m_A": 2.348,
+              "energy_eV": -56.02855,
+              "converged": true
+            },
+            {
+              "start_frac_coords": [
+                0.1195,
+                0.4221,
+                0.5328
+              ],
+              "start_d_li_o_A": 1.728,
+              "start_d_li_m_A": 1.728,
+              "energy_eV": -56.09273,
+              "converged": true
+            },
+            {
+              "start_frac_coords": [
+                0.185,
+                0.185,
+                0.5
+              ],
+              "start_d_li_o_A": 1.699,
+              "start_d_li_m_A": 1.92,
+              "energy_eV": -55.81195,
+              "converged": true
+            }
+          ]
+        },
+        "x=0.5_per_formula_unit": {
+          "li_start_frac_coords": [
+            0.1195,
+            0.4221,
+            0.5328
+          ],
+          "lithiated_cell": {
+            "n_atoms": 7,
+            "energy_eV": -56.09273,
+            "volume_A3": 65.67627,
+            "abc_A": [
+              4.7782,
+              4.70794,
+              2.91972
+            ],
+            "angles_deg": [
+              90.168,
+              89.842,
+              89.387
+            ],
+            "max_force_eV_per_A": 0.01662,
+            "max_stress_GPa": 0.20925,
+            "steps": 55,
+            "converged": true
+          },
+          "delta_V_percent": 8.904,
+          "axis_strain_percent": [
+            7.61,
+            6.028,
+            -4.545
+          ],
+          "max_abs_axis_strain_percent": 7.61,
+          "insertion_voltage_V": 3.2522,
+          "max_host_cation_displacement_A": 0.0064,
+          "max_host_anion_displacement_A": 0.2502,
+          "chgnet_magmoms": {
+            "note": "unsigned site magnitudes; not a net moment and not an ordering",
+            "per_species_muB": {
+              "Cr": {
+                "host_mean": 2.472,
+                "lithiated_mean": 2.715,
+                "host_min_max": [
+                  2.472,
+                  2.472
+                ],
+                "lithiated_min_max": [
+                  2.647,
+                  2.782
+                ]
+              },
+              "O": {
+                "host_mean": 0.148,
+                "lithiated_mean": 0.075,
+                "host_min_max": [
+                  0.148,
+                  0.148
+                ],
+                "lithiated_min_max": [
+                  0.068,
+                  0.081
+                ]
+              }
+            },
+            "largest_site_changes": [
+              {
+                "site": 1,
+                "species": "Cr",
+                "host": 2.472,
+                "lithiated": 2.782
+              },
+              {
+                "site": 0,
+                "species": "Cr",
+                "host": 2.472,
+                "lithiated": 2.647
+              },
+              {
+                "site": 2,
+                "species": "O",
+                "host": 0.148,
+                "lithiated": 0.068
+              }
+            ],
+            "li_magnitude_muB": 0.023
+          },
+          "reduced_site_assignment": {
+            "sites": [
+              1
+            ],
+            "species": [
+              "Cr"
+            ],
+            "changes_muB": [
+              0.31
+            ],
+            "next_largest_change_muB": 0.175,
+            "resolved": false
+          }
+        },
+        "dilute_x=0.01389_per_formula_unit": {
+          "supercell": [
+            3,
+            3,
+            4
+          ],
+          "host_cell": {
+            "n_atoms": 216,
+            "energy_eV": -1834.57043,
+            "volume_A3": 2171.03321,
+            "abc_A": [
+              13.32085,
+              13.32085,
+              12.23497
+            ],
+            "angles_deg": [
+              90.0,
+              90.0,
+              90.0
+            ],
+            "max_force_eV_per_A": 0.00633,
+            "max_stress_GPa": 0.29365,
+            "steps": 0,
+            "converged": true,
+            "lowest_energy_start": "symmetric",
+            "symmetry_breaking_gain_meV_per_atom": 0.01
+          },
+          "lithiated_cell": {
+            "n_atoms": 217,
+            "energy_eV": -1839.7373,
+            "volume_A3": 2175.28715,
+            "abc_A": [
+              13.34146,
+              13.35061,
+              12.21272
+            ],
+            "angles_deg": [
+              89.995,
+              90.007,
+              89.981
+            ],
+            "max_force_eV_per_A": 0.01929,
+            "max_stress_GPa": 0.30255,
+            "steps": 101,
+            "converged": true
+          },
+          "delta_V_percent": 0.196,
+          "axis_strain_percent": [
+            0.155,
+            0.223,
+            -0.182
+          ],
+          "max_abs_axis_strain_percent": 0.223,
+          "insertion_voltage_V": 3.2866,
+          "max_host_cation_displacement_A": 0.1827,
+          "max_host_anion_displacement_A": 0.1934,
+          "chgnet_magmoms": {
+            "note": "unsigned site magnitudes; not a net moment and not an ordering",
+            "per_species_muB": {
+              "Cr": {
+                "host_mean": 2.472,
+                "lithiated_mean": 2.477,
+                "host_min_max": [
+                  2.472,
+                  2.472
+                ],
+                "lithiated_min_max": [
+                  2.32,
+                  2.534
+                ]
+              },
+              "O": {
+                "host_mean": 0.148,
+                "lithiated_mean": 0.145,
+                "host_min_max": [
+                  0.148,
+                  0.148
+                ],
+                "lithiated_min_max": [
+                  0.121,
+                  0.155
+                ]
+              }
+            },
+            "largest_site_changes": [
+              {
+                "site": 60,
+                "species": "Cr",
+                "host": 2.472,
+                "lithiated": 2.32
+              },
+              {
+                "site": 36,
+                "species": "Cr",
+                "host": 2.472,
+                "lithiated": 2.32
+              },
+              {
+                "site": 37,
+                "species": "Cr",
+                "host": 2.472,
+                "lithiated": 2.534
+              }
+            ],
+            "li_magnitude_muB": 0.027
+          }
+        },
+        "composition_sweep": {
+          "cell": "sqrt5 x sqrt5 x 2 rutile supercell, 20 formula units",
+          "method": "greedy Li insertion, best of 2 relaxed candidates per step",
+          "host_converged": true,
+          "host_symmetry_breaking_gain_meV_per_atom": 0.03,
+          "states": [
+            {
+              "x_per_formula_unit": 0.1,
+              "n_li": 2,
+              "converged": true,
+              "energy_eV": -520.06384,
+              "delta_V_percent": 1.686,
+              "axis_strain_percent": [
+                1.661,
+                1.368,
+                -1.325
+              ],
+              "max_abs_axis_strain_percent": 1.661,
+              "max_host_cation_displacement_A": 0.2941,
+              "max_host_anion_displacement_A": 0.1529,
+              "average_voltage_V": 3.3502,
+              "chgnet_tm_magnitudes_muB_unsigned": [
+                2.26,
+                2.38,
+                2.4,
+                2.44,
+                2.45,
+                2.47,
+                2.48,
+                2.49,
+                2.49,
+                2.5,
+                2.5,
+                2.52,
+                2.55,
+                2.56,
+                2.57,
+                2.57,
+                2.57,
+                2.58,
+                2.61,
+                2.7
+              ],
+              "step_voltage_V": 3.3502,
+              "flags": []
+            },
+            {
+              "x_per_formula_unit": 0.2,
+              "n_li": 4,
+              "converged": true,
+              "energy_eV": -530.8645,
+              "delta_V_percent": 3.205,
+              "axis_strain_percent": [
+                3.564,
+                2.614,
+                -2.882
+              ],
+              "max_abs_axis_strain_percent": 3.564,
+              "max_host_cation_displacement_A": 0.2285,
+              "max_host_anion_displacement_A": 0.2392,
+              "average_voltage_V": 3.4351,
+              "chgnet_tm_magnitudes_muB_unsigned": [
+                2.36,
+                2.37,
+                2.38,
+                2.38,
+                2.45,
+                2.47,
+                2.48,
+                2.52,
+                2.54,
+                2.54,
+                2.55,
+                2.55,
+                2.56,
+                2.57,
+                2.6,
+                2.62,
+                2.7,
+                2.7,
+                2.71,
+                2.72
+              ],
+              "step_voltage_V": 3.5201,
+              "flags": []
+            },
+            {
+              "x_per_formula_unit": 0.3,
+              "n_li": 6,
+              "converged": true,
+              "energy_eV": -541.67291,
+              "delta_V_percent": 4.873,
+              "axis_strain_percent": [
+                4.944,
+                3.575,
+                -3.509
+              ],
+              "max_abs_axis_strain_percent": 4.944,
+              "max_host_cation_displacement_A": 0.2261,
+              "max_host_anion_displacement_A": 0.2424,
+              "average_voltage_V": 3.4647,
+              "chgnet_tm_magnitudes_muB_unsigned": [
+                2.38,
+                2.42,
+                2.45,
+                2.48,
+                2.5,
+                2.55,
+                2.56,
+                2.58,
+                2.59,
+                2.6,
+                2.6,
+                2.6,
+                2.6,
+                2.61,
+                2.62,
+                2.64,
+                2.68,
+                2.7,
+                2.74,
+                2.74
+              ],
+              "step_voltage_V": 3.524,
+              "flags": []
+            },
+            {
+              "x_per_formula_unit": 0.5,
+              "n_li": 10,
+              "converged": true,
+              "energy_eV": -562.90546,
+              "delta_V_percent": 8.383,
+              "axis_strain_percent": [
+                7.095,
+                5.467,
+                -4.026
+              ],
+              "max_abs_axis_strain_percent": 7.095,
+              "max_host_cation_displacement_A": 0.2255,
+              "max_host_anion_displacement_A": 0.2392,
+              "average_voltage_V": 3.45,
+              "chgnet_tm_magnitudes_muB_unsigned": [
+                2.26,
+                2.32,
+                2.6,
+                2.6,
+                2.61,
+                2.62,
+                2.62,
+                2.62,
+                2.64,
+                2.64,
+                2.64,
+                2.65,
+                2.66,
+                2.67,
+                2.67,
+                2.71,
+                2.87,
+                2.89,
+                3.09,
+                3.14
+              ],
+              "step_voltage_V": 3.4279,
+              "flags": [
+                "strain_caution"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "calibration_step_2_thesis_boundaries": {
+    "status": "pass",
+    "checks": [
+      {
+        "system": "CrO2",
+        "check": "rutile framework retained in relaxation to x = 0.5",
+        "computed": "framework_changed at x = []",
+        "thesis": "rutile retained",
+        "status": "pass",
+        "ref": "5.3.1"
+      },
+      {
+        "system": "CrO2",
+        "check": "no flags at x = 0.1",
+        "computed": [],
+        "thesis": "near-perfect electrochemical reversibility",
+        "status": "pass",
+        "ref": "5.3.2"
+      },
+      {
+        "system": "CrO2",
+        "check": "flagged by x = 0.3-0.5",
+        "computed": [
+          "conversion_likely",
+          "framework_change_favoured",
+          "strain_caution"
+        ],
+        "thesis": "poor reversibility from x = 0.3",
+        "status": "pass",
+        "ref": "5.3.2"
+      },
+      {
+        "system": "CrO2",
+        "check": "dM per 0.1 Li (%)",
+        "computed": -25.0,
+        "thesis": -20,
+        "status": "pass",
+        "ref": "5.4",
+        "note": "thesis: -20 +/- 2 measured, -25 from its own counting model"
+      },
+      {
+        "system": "CrO2",
+        "check": "dM at x = 0.5 (%)",
+        "computed": -75.0,
+        "thesis": -70,
+        "status": "pass",
+        "ref": "5.3.1",
+        "note": "counting value; outside the stated validity of the counting model (x < 0.2); the net moment reverses in the model"
+      },
+      {
+        "system": "CrO2",
+        "check": "step voltages inside 0.9-4.5 V",
+        "computed": [
+          2.8115,
+          3.0607,
+          3.0511,
+          3.195
+        ],
+        "thesis": [
+          0.9,
+          4.5
+        ],
+        "status": "pass",
+        "ref": "5.2"
+      },
+      {
+        "system": "Fe3O4",
+        "check": "framework flag raised by x = 2",
+        "computed": "first raised at x = 0.5",
+        "thesis": "8a Fe moves to 16c, rock-salt-like",
+        "status": "pass",
+        "ref": "4.3.3"
+      },
+      {
+        "system": "Fe3O4",
+        "check": "dM is zero or negative at every x",
+        "computed": [
+          -12.5,
+          -100.0,
+          -100.0,
+          -100.0
+        ],
+        "thesis": "moment falls or stays flat",
+        "status": "pass",
+        "ref": "4.3.4"
+      },
+      {
+        "system": "Fe3O4",
+        "check": "dM at x = 0.5 (%)",
+        "computed": [
+          -12.5,
+          -100.0
+        ],
+        "thesis": 0,
+        "status": "documented_limit",
+        "ref": "4.3.2, 4.3.4, 4.7",
+        "note": "thesis: negligible change in Ms up to x ~ 1 (nanoparticles)"
+      },
+      {
+        "system": "Fe3O4",
+        "check": "dM at x = 1 (%)",
+        "computed": -100.0,
+        "thesis": 0,
+        "status": "documented_limit",
+        "ref": "4.3.2, 4.3.4, 4.7",
+        "note": "thesis: negligible change in Ms up to x ~ 1 (nanoparticles)"
+      },
+      {
+        "system": "Fe3O4",
+        "check": "dM at x = 2 (%)",
+        "computed": -100.0,
+        "thesis": [
+          -75,
+          -53.4
+        ],
+        "status": "documented_limit",
+        "ref": "4.3.2, 4.3.4, 4.7",
+        "note": "thesis gives -53.4%, -70.8% and 'up to 75%' near x = 2"
+      },
+      {
+        "system": "Fe3O4",
+        "check": "step voltages inside 1.0-3.0 V (+/- 0.5 V)",
+        "computed": [
+          1.726,
+          2.8471,
+          0.9858
+        ],
+        "thesis": [
+          1.0,
+          3.0
+        ],
+        "status": "pass",
+        "ref": "4.6"
+      },
+      {
+        "system": "CrO2",
+        "check": "Li migration barrier computed",
+        "computed": 0.0113,
+        "thesis": "kinetically limited: rate and temperature dependent",
+        "status": "pass",
+        "ref": "5.3.3, 5.3.5",
+        "note": "reported against the 0.6 eV limit; the thesis gives no barrier to compare with; 0 hop class(es) not converged"
+      },
+      {
+        "system": "Fe3O4",
+        "check": "Li migration barrier computed",
+        "computed": 0.2104,
+        "thesis": "kinetically limited: dense film lithiates at the surface only",
+        "status": "pass",
+        "ref": "4.3.1, 4.5",
+        "note": "reported against the 0.6 eV limit; the thesis gives no barrier to compare with; 0 hop class(es) not converged"
+      }
+    ]
+  },
+  "calibration_step_1_host_structures": {
+    "status": "pass",
+    "failures": [],
+    "warnings": [
+      "/chgnet/CrO2/lattice_vs_experiment/c/vs_experiment: 4.895% off",
+      "/chgnet/CrO2/lattice_vs_experiment/c/vs_mp_dft: 2.391% off"
+    ],
+    "not_run": []
+  },
+  "calibration_step_3_negative_controls": {
+    "status": "pass",
+    "caught_by": {
+      "NiO": [
+        "conversion_likely",
+        "framework_changed"
+      ],
+      "CoO": [
+        "conversion_likely",
+        "framework_changed"
+      ],
+      "Fe2O3": [
+        "conversion_likely",
+        "framework_change_favoured"
+      ]
+    },
+    "non_converged_states": []
+  },
+  "calibration_step_4_reference_hosts": {
+    "status": "pass",
+    "checks": [
+      {
+        "host": "LiCoO2",
+        "state": "Li0.5CoO2",
+        "quantity": "c_axis_strain_percent",
+        "computed": 2.447,
+        "experiment": 2.5,
+        "tolerance": 3.0,
+        "ref": "Reimers & Dahn, J. Electrochem. Soc. 139, 2091 (1992), as summarised in PMC4235778 (secondary source)",
+        "within_tolerance": true
+      },
+      {
+        "host": "LiCoO2",
+        "state": "CoO2 (O3 stacking kept)",
+        "quantity": "average_voltage_V",
+        "computed": 3.601,
+        "experiment": 4.1,
+        "tolerance": 0.5,
+        "ref": "experimental average quoted in Isaacs, Patel & Wolverton, arXiv:2003.01757",
+        "within_tolerance": true
+      },
+      {
+        "host": "LiMn2O4",
+        "state": "lambda-MnO2",
+        "quantity": "delta_V_percent",
+        "computed": -6.008,
+        "experiment": -7.6,
+        "tolerance": 3.0,
+        "ref": "arXiv:cond-mat/0403163",
+        "within_tolerance": true
+      },
+      {
+        "host": "LiMn2O4",
+        "state": "lambda-MnO2",
+        "quantity": "average_voltage_V",
+        "computed": 3.8116,
+        "experiment": 4.15,
+        "tolerance": 0.5,
+        "ref": "Zhou et al., Phys. Rev. B 70, 235121 (2004), Table I",
+        "within_tolerance": true
+      }
+    ]
+  },
+  "kinetics_updated_utc": "2026-12-06T17:27:14+00:00",
+  "config_hash": "1b3fa33334fea092",
+  "calibration_passed": true
+}

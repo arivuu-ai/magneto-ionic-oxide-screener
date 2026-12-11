@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "screener"
+version = "0.0.1"
+description = "Magneto-ionic oxide screening pipeline (Materials Project + MatterSim)"
+requires-python = "==3.12.*"
+license = { text = "MIT" }
+dependencies = ["mattersim", "chgnet", "pymatgen", "ase", "mp-api", "pyyaml", "scipy", "numpy"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["gpu: needs CUDA and downloads model weights"]
+addopts = "-m 'not gpu'"

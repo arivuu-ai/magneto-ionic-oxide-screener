@@ -1,0 +1,59 @@
+# Starting defaults; retuned during calibration (see benchmarks/CALIBRATION_LOG.md).
+relax:
+  fmax: 0.02          # eV/A, applied to forces and cell gradient
+  max_steps: 1000
+working_ion:
+  symbol: Li          # the ion inserted or extracted; calibration has only been run for Li
+  ions:
+    # min_o / min_m: pre-relaxation site rejection distances to O and to cations (A).
+    # bcc_a: starting lattice parameter of the bcc metal used as the voltage reference (A).
+    Li: { min_o: 1.5, min_m: 1.7, bcc_a: 3.44 }
+    Na: { min_o: 1.9, min_m: 2.1, bcc_a: 4.23 }   # starting values, not calibrated
+lithiate:
+  max_sites_relaxed: 4
+calibration:
+  experiment_warn_tolerance: 0.03   # fractional; warning only
+  mp_dft_tolerance: 0.02            # fractional; hard gate, needs MP_API_KEY
+reference_hosts:                    # calibration step 4, vs experiment
+  voltage_tolerance_V: 0.5
+  strain_tolerance_points: 3.0     # percentage points, for delta_V and axis strain
+magnetism:
+  dm_tolerance_points: 10.0        # percentage points, dM_proxy vs thesis
+  room_temperature_K: 300.0
+kinetics:
+  max_barrier_eV: 0.6
+  n_images: 5
+  fmax: 0.05                       # eV/A, NEB convergence
+  max_steps: 300                   # per NEB stage (plain band, then climbing image)
+  max_image_spacing_A: 0.4         # longer hops get more images than n_images
+  hops_sampled_distorted_host: 6   # symmetry-related hops run per class when the relaxed host has lost symmetry
+  min_image_separation_A: 8.0      # between periodic Li images in the NEB supercell
+  max_hop_A: 4.5
+  site_snap_A: 0.8                 # relaxed ion may sit this far from the ideal site it is assigned to
+strain:
+  dv_pass: 8.0        # %
+  dv_fail: 15.0       # %
+conversion:
+  max_e_above_hull: 0.05   # eV/atom, lithiated phase vs same-calculator hull
+voltage:
+  min_V: 0.0
+topotactic:
+  max_host_cation_displacement: 1.0   # A
+# ---- screening only (not read by the calibration; excluded from the calibration config hash) ----
+stage0:
+  required_any: [Fe, Cr, Co, Mn, Ni, V]
+  max_e_above_hull: 0.05           # eV/atom, MP value; synthesizability filter only
+  max_sites: 40
+  max_elements: 3                  # binaries and ternaries
+  excluded_elements: [H, Tc, Pm, Po, At, Rn, Fr, Ra, Ac, Th, Pa, U, Np, Pu, Am, Cm]
+  # lowest oxidation state treated as reachable in an oxide; an ion above it counts as redox-active
+  min_oxidation_state: { Fe: 2, Co: 2, Ni: 2, Mn: 2, Cr: 3, V: 3 }
+screen:
+  x_per_redox_tm: [0.125, 0.25, 0.5, 1.0]   # the lowest value is where a host is judged (thesis systems only work at low x)
+  min_cell_edge_A: 5.0             # insertion supercell
+  max_cell_atoms: 64
+  always_include: [Fe3O4, CrO2, CuFe2O4, MgFe2O4, CoFe2O4]   # thesis systems (in-screen controls) and thesis future work
+  always_include_chemsys: [Cr-O-Ti]                          # Ti-substituted CrO2: best Stage 0 hit in this system
+  rocksalt: { orderings_sampled: 12, orderings_relaxed: 3 }
+  model_agreement: { dv_points: 3.0, voltage_V: 0.3 }
+  spinel: { orderings_sampled: 12, orderings_relaxed: 2, oxygen_cutoff_A: 2.45 }

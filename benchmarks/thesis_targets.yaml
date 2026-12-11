@@ -1,0 +1,81 @@
+# Experimental targets from the thesis:
+#   "Electrochemical lithiation and delithiation for control of magnetic
+#   properties of nanoscale transition metal oxides", MIT PhD thesis, 2008,
+#   http://hdl.handle.net/1721.1/44280
+# Every value is taken from the thesis text; `ref` gives the section or figure.
+# Empty fields are reported as "no_target" and are never guessed.
+# Values that exist only as plotted points (not stated in text) are left empty.
+# delta_M_percent is the change in room-temperature saturation magnetization
+# relative to the pristine sample (negative = decrease).
+
+common:
+  electrolyte: "1 M LiPF6 in EC:DMC, Li metal counter electrode"   # ref: 3.3.3
+  magnetometry: "VSM at room temperature, +/-10 kOe"               # ref: 3.3.6
+
+Fe3O4:
+  thin_film_PLD:
+    sample: "100-200 nm dense polycrystalline film on Cu, (111) texture; composition between Fe2O3 and Fe3O4 (Fe2O3-delta), not stoichiometric Fe3O4"   # ref: 4.2.1
+    rate: "C/50 to C/200"                    # ref: 4.2.1
+    voltage_cutoff_V: [0.8, 1.2]             # discharge cut-offs vs Li/Li+; ref: 4.2.1
+    delta_M_percent: -30                     # "greatest decrease in moment was approximately 30%"; ref: 4.3.1
+    delta_M_is_upper_bound: true
+    li_per_formula_unit:                     # plotted in Fig. 4-5 only
+    delithiation_tested: false               # discharge only
+    reversible_cycles:
+    interpretation: "lithiation limited to the surface region by slow kinetics in the dense film"   # ref: 4.3.1, 4.5
+  nanoparticles:
+    sample: "65 nm commercial powder with ~15% hematite impurity, composite cathode"   # ref: 4.2.2
+    rate: "C/100"                            # ref: 4.2.2
+    voltage_cutoff_V: [0.9, 1.7]             # ref: 4.2.2
+    li_per_formula_unit_range: [0.01, 2.0]   # ref: 4.2.2; capped at 2 = onset of Fe extrusion (4.6)
+    ms_vs_x:
+      - { x_max: 1.0, delta_M_percent: 0, note: "negligible change in Ms up to x ~ 1" }      # ref: 4.3.4
+      - { x: 1.99, delta_M_percent: -70.8, note: "Ms drops to 29.2% of original" }            # ref: 4.3.4
+      - { x: 1.992, delta_M_percent: -53.4, note: "sample of Fig. 4-8, discharged to 0.9 V" } # ref: 4.3.2, Fig. 4-8
+    delta_M_percent_max: -75                 # "75% for nanoparticles"; ref: 4.7, abstract
+    inconsistency_note: "thesis gives -53.4%, -70.8% and 'up to 75%' for samples near x = 2"
+    curie_temperature: "stays close to bulk magnetite (860 K) after lithiation"   # ref: 4.3.5
+    voltage_profile_V: { sloping: [1.7, 3.0], flatter: [1.0, 1.7] }               # ref: 4.6
+    delithiation_tested: false
+    reversible_cycles:
+    structure: "(220), (311), (440) spinel peak intensities fall relative to (111), consistent with 8a Fe moving to 16c (rocksalt-like)"   # ref: 4.3.3
+  models_in_thesis:                          # ref: 4.4; valid for small x only
+    no_cation_displacement_muB_per_fu: "4 - x"   # octahedral Fe3+ reduced, Fe stays put
+    with_8a_to_16c_displacement_muB_per_fu: "4 + x"
+    assumed_onset_of_displacement_x: 0.2
+    author_conclusion: "mechanism unclear; hematite impurity and unreacted cores complicate the picture"
+
+CrO2:
+  needles_550x45nm_room_temperature:
+    sample: "550 nm x 45 nm needles (DuPont Magtrieve), composite cathode 80:10:10, Ms 90 emu/g"   # ref: 5.2
+    rate: "3.2 mA/g = 0.01 Li per formula unit per hour"   # ref: 5.2
+    voltage_window_V: [0.9, 4.5]             # ref: 5.2
+    li_per_formula_unit_max: 0.5             # ref: 5.3.1
+    delta_M_percent_at_max: -70              # "decrease in the saturation magnetization of up to 70%"; ref: 5.3.1
+    delta_M_percent_per_0.1_Li: -20          # +/- 2, for x < 0.2; ref: 5.4
+    structure: "rutile retained to x = 0.5; peaks broaden, low-angle shoulders from x = 0.3-0.4; no layered LiCrO2 or rocksalt peaks"   # ref: 5.3.1
+    curie_temperature: "falls only ~10 C at x = 0.2"   # ref: 5.3.4
+    reversibility:
+      cycles_tested: 4                       # ref: 5.3.2
+      electrochemical: { x_0.1: "near-perfect", x_0.2: "reasonably good", x_0.3: "poor" }   # ref: 5.3.2
+      magnetic: "not fully reversible even at x = 0.1: one full cycle leaves a 15% drop; little recovery at higher x"   # ref: 5.3.2
+      reversible_capacity_mAh_per_g: [30, 60]   # ref: 6.2
+    voltage_features_V: "starting OCV ~4; plateaus near 3 and 2; regimes 1-2, 2-2.7, 2.7-4.0"   # ref: 5.3.6, 5.3.7, 6.2
+  needles_550x45nm_60C:
+    li_per_formula_unit_max: 0.9             # ref: 5.3.3
+    ms_vs_x:
+      - { x: 0.75, delta_M_percent_min: -95, note: "magnetization < 5% of initial" }   # ref: 5.3.3
+    reversibility: "irreversible beyond x = 0.5; rutile long-range order progressively destroyed"   # ref: 5.3.3
+  needles_400x45nm:
+    sample: "400 nm x 45 nm needles (MicroMagnetics), Ms 475 emu/cm3"   # ref: 5.2, 5.3.5
+    voltage_window_V: [0.9, 4.5]
+    by_rate:                                 # ref: 5.3.5, Fig. 5-11
+      - { rate: "C",     x_after_discharge: 0.15, x_after_charge: 0.06 }
+      - { rate: "C/10",  x_after_discharge: 0.38, x_after_charge: 0.17 }
+      - { rate: "C/100", x_after_discharge: 0.50, x_after_charge: 0.16, delta_M_percent: -70 }
+    recovery_on_delithiation: "about 10% of bulk Ms"   # ref: 5.3.5
+  model_in_thesis:                           # ref: 5.3.4
+    mechanism: "each Li reduces one Cr4+ (2 muB) to Cr3+ (3 muB), which couples antiparallel to the Cr4+ lattice"
+    delta_M_muB_per_Li: -5
+    delta_M_percent_per_0.1_Li: -25
+    valid_for: "low x (x < 0.1-0.2)"

@@ -1,0 +1,44 @@
+# Reference intercalation hosts (calibration step 4): Li extraction from two
+# well-characterised battery cathodes, to check the energy and strain
+# machinery independently of magnetism.
+# Structures are built from experimental crystallography. Targets are
+# experimental; `ref` gives the source. Tolerances are in config/thresholds.yaml.
+# supercell: multiples of the listed cell; states: Li removed -> label.
+LiCoO2:
+  spacegroup: R-3m                     # hexagonal setting, O3 stacking
+  lattice: { a: 2.816, c: 14.054 }     # ref: HT-LiCoO2, a = 2.8156, c = 14.0542 A (PMC4235778 and refs therein)
+  wyckoff:
+    - { species: Li, coords: [0.0, 0.0, 0.0] }     # 3a
+    - { species: Co, coords: [0.0, 0.0, 0.5] }     # 3b
+    - { species: O, coords: [0.0, 0.0, 0.2395] }   # 6c
+  primitive: false
+  supercell: [2, 1, 1]                 # 6 formula units
+  states: { 3: "Li0.5CoO2", 6: "CoO2 (O3 stacking kept)" }
+  targets:
+    - state: "Li0.5CoO2"
+      quantity: c_axis_strain_percent
+      value: 2.5                       # c expands 2-3% at x = 0.5, a changes little
+      ref: "Reimers & Dahn, J. Electrochem. Soc. 139, 2091 (1992), as summarised in PMC4235778 (secondary source)"
+    - state: "CoO2 (O3 stacking kept)"
+      quantity: average_voltage_V
+      value: 4.1                       # average over the full range; PBE+U itself gives about 3.8 V
+      ref: "experimental average quoted in Isaacs, Patel & Wolverton, arXiv:2003.01757"
+LiMn2O4:
+  spacegroup: "Fd-3m:2"
+  lattice: { a: 8.2476 }               # ref: NIST-derived value quoted in arXiv:cond-mat/0403163
+  wyckoff:
+    - { species: Li, coords: [0.125, 0.125, 0.125] }   # 8a
+    - { species: Mn, coords: [0.5, 0.5, 0.5] }         # 16d
+    - { species: O, coords: [0.2632, 0.2632, 0.2632] } # 32e
+  primitive: true                      # 2 formula units
+  supercell: [1, 1, 1]
+  states: { 1: "Li0.5Mn2O4", 2: "lambda-MnO2" }
+  targets:
+    - state: "lambda-MnO2"
+      quantity: delta_V_percent
+      value: -7.6                      # a: 8.2476 -> about 8.03 A
+      ref: "arXiv:cond-mat/0403163"
+    - state: "lambda-MnO2"
+      quantity: average_voltage_V
+      value: 4.15                      # experimental average over LiMn2O4 / Mn2O4
+      ref: "Zhou et al., Phys. Rev. B 70, 235121 (2004), Table I"
